@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!--
+    ================================================================
+    ANWEISUNGEN FÜR DIE KOMMENTARE (bei jeder Kapitelerstellung/-änderung beachten)
+    ================================================================
+    1. Alle drei Kommentar-Ebenen bleiben erhalten und werden für jeden Abschnitt geschrieben:
+       - history = Historisch
+       - greek   = Wortherkunft (hebräische/griechische Begriffe)
+       - fathers = Kirchenväter
+    2. Kirchenväter: Es werden NUR Kirchenväter verwendet, die auch von Protestanten
+       (Reformatoren, evangelische Theologie) anerkannt und geschätzt werden,
+       z. B. Chrysostomus, Ambrosius, Augustinus, Hieronymus.
+       Kein Kirchenvater, der von Protestanten abgelehnt oder nur katholisch/orthodox
+       verehrt wird. Jeder Vater bekommt in churchFathers einen Eintrag
+       (classificationNote) mit Hinweis auf die protestantische Wertschätzung.
+    3. Die Struktur bleibt wie sie ist: greekLexicon, churchFathers, studySections.
+    ================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis 40 – Studienausgabe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+/* ===== Gemeinsames Theme-Skript für alle Kapitel ===== */
+/* Einbinden direkt NACH dem Tailwind-CDN-Skript im <head>. Ersetzt den alten tailwind.config-Block. */
+
+(function () {
+    // 1) Theme sofort setzen (vor dem ersten Rendern, kein Aufblitzen)
+    try {
+        var t = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && prefersDark)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+
+    // 2) Tailwind-Konfiguration: Farben laufen über CSS-Variablen aus theme.css
+    if (window.tailwind) {
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Crimson Pro"', 'Georgia', 'serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        parchment: {
+                            50: 'rgb(var(--parchment-50) / <alpha-value>)',
+                            100: 'rgb(var(--parchment-100) / <alpha-value>)',
+                            200: 'rgb(var(--parchment-200) / <alpha-value>)',
+                            300: 'rgb(var(--parchment-300) / <alpha-value>)',
+                            800: 'rgb(var(--parchment-800) / <alpha-value>)',
+                            900: 'rgb(var(--parchment-900) / <alpha-value>)'
+                        },
+                        burgundy: {
+                            700: 'rgb(var(--burgundy-700) / <alpha-value>)',
+                            800: 'rgb(var(--burgundy-800) / <alpha-value>)',
+                            900: 'rgb(var(--burgundy-900) / <alpha-value>)'
+                        },
+                        gold: {
+                            600: 'rgb(var(--gold-600) / <alpha-value>)',
+                            700: 'rgb(var(--gold-700) / <alpha-value>)'
+                        },
+                        greek: {
+                            50: 'rgb(var(--greek-50) / <alpha-value>)',
+                            700: 'rgb(var(--greek-700) / <alpha-value>)',
+                            800: 'rgb(var(--greek-800) / <alpha-value>)'
+                        }
+                    }
+                }
+            }
+        };
+    }
+
+    // 3) Umschalten
+    function isDark() {
+        return document.documentElement.classList.contains('dark');
+    }
+    function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        var btn = document.getElementById('theme-toggle-float');
+        if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    window.toggleTheme = function () {
+        var next = !isDark();
+        applyTheme(next);
+        try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch (e) {}
+    };
+
+    // 4) Systemeinstellung live verfolgen, solange keine manuelle Wahl gespeichert ist
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function (e) {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (err) {}
+            if (!stored) applyTheme(e.matches);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    // 5) Schwebenden Umschalt-Button einfügen
+    document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'theme-toggle-float';
+        btn.type = 'button';
+        btn.className = 'no-print';
+        btn.title = 'Hell/Dunkel umschalten';
+        btn.setAttribute('aria-label', 'Dunkelmodus umschalten');
+        btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+        btn.onclick = window.toggleTheme;
+        btn.innerHTML =
+            '<svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>' +
+            '<svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>';
+        document.body.appendChild(btn);
+    });
+})();
+
+    </script>
+    <style>
+        body {
+            background-color: #F7F3E8;
+            color: #262018;
+            background-image: radial-gradient(#DFD2B5 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .folio-page {
+            background-color: #FCFBF7;
+            box-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+        }
+
+        .greek-term {
+            border-bottom: 1.5px dotted #1E4E79;
+            color: #15395B;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .greek-term:hover {
+            background-color: #E2ECF5;
+            border-bottom-style: solid;
+        }
+
+        .father-link {
+            color: #7C2D12;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 1px dashed #7C2D12;
+            transition: color 0.15s ease;
+        }
+        .father-link:hover {
+            color: #B48327;
+            border-bottom-color: #B48327;
+        }
+
+        .verse-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #8F6519;
+            vertical-align: super;
+            margin-right: 2px;
+            user-select: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4C3A3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B48327;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .folio-page { box-shadow: none; }
+        }
+    </style>
+    <style>
+/* ===== Gemeinsamer Dark Mode für alle Kapitel ===== */
+/* Einbinden NACH dem <style>-Block der Seite, damit diese Regeln die alten Farbwerte überschreiben. */
+
+:root {
+    --parchment-50: 252 251 247;
+    --parchment-100: 247 243 232;
+    --parchment-200: 239 231 212;
+    --parchment-300: 223 210 181;
+    --parchment-800: 61 53 41;
+    --parchment-900: 38 32 24;
+    --burgundy-700: 124 45 18;
+    --burgundy-800: 101 34 20;
+    --burgundy-900: 74 22 13;
+    --gold-600: 180 131 39;
+    --gold-700: 143 101 25;
+    --greek-50: 240 245 249;
+    --greek-700: 30 78 121;
+    --greek-800: 21 57 91;
+
+    --body-bg: #F7F3E8;
+    --body-fg: #262018;
+    --body-dot: #DFD2B5;
+    --folio-bg: #FCFBF7;
+    --folio-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+    --greek-term-fg: #15395B;
+    --greek-term-border: #1E4E79;
+    --greek-term-hover: #E2ECF5;
+    --father-fg: #7C2D12;
+    --father-hover: #B48327;
+    --verse-num: #8F6519;
+    --scroll-track: #F7F3E8;
+    --scroll-thumb: #D4C3A3;
+    --scroll-thumb-hover: #B48327;
+}
+
+:root.dark {
+    color-scheme: dark;
+
+    --parchment-50: 28 24 19;
+    --parchment-100: 36 31 25;
+    --parchment-200: 46 40 32;
+    --parchment-300: 70 60 47;
+    --parchment-800: 217 207 184;
+    --parchment-900: 238 231 214;
+    --burgundy-700: 224 145 122;
+    --burgundy-800: 232 168 146;
+    --burgundy-900: 240 190 170;
+    --gold-600: 212 166 74;
+    --gold-700: 224 184 96;
+    --greek-50: 26 36 48;
+    --greek-700: 127 178 224;
+    --greek-800: 166 203 238;
+
+    --body-bg: #14110D;
+    --body-fg: #E8E0CF;
+    --body-dot: #2A241C;
+    --folio-bg: #1C1813;
+    --folio-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(212, 166, 74, 0.22);
+    --greek-term-fg: #A6CBEE;
+    --greek-term-border: #7FB2E0;
+    --greek-term-hover: #1F3045;
+    --father-fg: #E8A892;
+    --father-hover: #E0B860;
+    --verse-num: #D4A64A;
+    --scroll-track: #14110D;
+    --scroll-thumb: #4A4132;
+    --scroll-thumb-hover: #D4A64A;
+}
+
+/* Bestehende Klassen auf Variablen umstellen (überschreibt die festen Werte der Seite) */
+body {
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    background-image: radial-gradient(var(--body-dot) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.folio-page { background-color: var(--folio-bg); box-shadow: var(--folio-shadow); }
+.greek-term { border-bottom-color: var(--greek-term-border); color: var(--greek-term-fg); }
+.greek-term:hover { background-color: var(--greek-term-hover); }
+.father-link { color: var(--father-fg); border-bottom-color: var(--father-fg); }
+.father-link:hover { color: var(--father-hover); border-bottom-color: var(--father-hover); }
+.verse-num { color: var(--verse-num); }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* Overrides für feste Tailwind-Standardfarben */
+.dark ::selection { background: rgba(212, 166, 74, 0.35); color: #fff; }
+
+.dark .bg-burgundy-800 { background-color: #7C2D12; color: #fff; }
+.dark .hover\:bg-burgundy-900:hover { background-color: #933818; }
+
+.dark .text-stone-400 { color: #8F8575; }
+.dark .text-stone-500 { color: #A39A89; }
+.dark .text-stone-600 { color: #B8AF9D; }
+.dark .text-stone-700 { color: #CFC7B5; }
+.dark .text-stone-800 { color: #E3DCCB; }
+.dark .hover\:text-stone-900:hover { color: #FFFFFF; }
+
+.dark .text-sky-900 { color: #9CC6EE; }
+.dark .text-amber-900,
+.dark .text-amber-800 { color: #E6BF78; }
+.dark .text-red-950 { color: #F0B8A8; }
+.dark .border-sky-800\/30 { border-color: rgba(127, 178, 224, 0.4); }
+.dark .border-amber-800\/30 { border-color: rgba(224, 184, 96, 0.4); }
+.dark .border-red-900\/30 { border-color: rgba(232, 168, 146, 0.4); }
+.dark .border-amber-700\/60 { border-color: rgba(224, 184, 96, 0.6); }
+.dark .border-sky-800\/60 { border-color: rgba(127, 178, 224, 0.6); }
+
+.dark .bg-white { background-color: #1A1611; }
+.dark .hover\:bg-sky-50:hover { background-color: #1B2733; }
+.dark .hover\:bg-amber-50:hover { background-color: #2A2214; }
+.dark textarea::placeholder { color: #8F8575; }
+
+/* Schwebender Umschalt-Button (wird von theme.js eingefügt) */
+#theme-toggle-float {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: rgb(var(--parchment-50));
+    color: rgb(var(--gold-700));
+    border: 1px solid rgb(var(--parchment-300));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.2s ease;
+}
+#theme-toggle-float:hover { background-color: rgb(var(--parchment-200)); }
+#theme-toggle-float svg { width: 1.2rem; height: 1.2rem; }
+#theme-toggle-float .icon-sun { display: none; }
+.dark #theme-toggle-float .icon-sun { display: block; }
+.dark #theme-toggle-float .icon-moon { display: none; }
+
+@media print {
+    #theme-toggle-float { display: none !important; }
+    body { background: white; color: #262018; background-image: none; }
+    .folio-page { box-shadow: none; }
+}
+
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200/60">
+    <!-- Schmale Kopfleiste: Titel + Ebenen-Schalter -->
+    <header class="sticky top-0 z-30 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+            <h1 class="font-display text-lg sm:text-xl font-bold text-parchment-900 tracking-tight">
+                Genesis Kapitel 40
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-sans">
+                <button onclick="toggleFilter('history')" id="filter-history" class="filter-chip active px-2.5 py-1 rounded-full border border-amber-800/30 bg-amber-800/10 text-amber-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-amber-700"></span> Historisch
+                </button>
+                <button onclick="toggleFilter('greek')" id="filter-greek" class="filter-chip active px-2.5 py-1 rounded-full border border-sky-800/30 bg-sky-800/10 text-sky-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-sky-800"></span> Wortherkunft
+                </button>
+                <button onclick="toggleFilter('fathers')" id="filter-fathers" class="filter-chip active px-2.5 py-1 rounded-full border border-red-900/30 bg-red-900/10 text-red-950 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-burgundy-800"></span> Kirchenväter
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Haupt-Container (Buchseite / Folio) -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <!-- Obere Kapitel-Navigation direkt über dem Einführungskasten -->
+        <nav aria-label="Obere Kapitel-Navigation" class="mb-6 pb-4 border-b border-parchment-300 flex items-center justify-between no-print">
+            <a href="genesis-39.html" class="px-4 py-2 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-parchment-900 font-sans text-xs font-medium transition flex items-center gap-1.5 border border-parchment-300 shadow-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kapitel 39</a>
+            <a href="index.html" class="px-5 py-2 rounded-lg bg-burgundy-800 hover:bg-burgundy-900 text-parchment-50 font-sans text-xs font-semibold tracking-wider uppercase transition shadow-sm border border-gold-600/40">Kapitel 37</a>
+            <a href="genesis-41.html" class="px-4 py-2 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-parchment-900 font-sans text-xs font-medium transition flex items-center gap-1.5 border border-parchment-300 shadow-sm">Kapitel 41 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a>
+        </nav>
+        
+        <!-- Einführungskasten -->
+        <div class="folio-page rounded-xl p-5 sm:p-7 mb-8 border border-parchment-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-4">
+                <div>
+                    <span class="text-xs font-sans uppercase tracking-widest text-gold-700 font-semibold">Die Josefsgeschichte III (Gen 40)</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-parchment-900 mt-0.5">
+                        Zwei Träume im Gefängnis und ein vergessener Josef
+                    </h2>
+                </div>
+                <div class="text-xs font-sans text-stone-600 bg-parchment-100 px-3.5 py-2 rounded-lg border border-parchment-300">
+                    <strong class="text-parchment-900">Tipp:</strong> Klicke auf <span class="greek-term">hebräische Begriffe</span> und <span class="father-link">Kirchenväter</span> für Details.
+                </div>
+            </div>
+            <p class="font-serif text-base sm:text-lg text-stone-700 leading-relaxed">
+                Josef sitzt im Gefängnis des Pharao. Dorthin kommen zwei Hofbeamte in Ungnade, der Mundschenk und der Bäcker, und beide haben in einer Nacht einen Traum. Josef deutet sie: Der Mundschenk wird wieder eingesetzt, der Bäcker wird gehängt. Der Mundschenk aber vergisst Josef. Der Gottesname JHWH fällt im Kapitel nicht; Josef spricht vor den Ägyptern nur von „Gott“ und sagt, dass die Deutungen ihm gehören.
+            </p>
+        </div>
+
+
+        <!-- Dynamisch gerenderte Bibelabschnitte -->
+        <div id="study-container" class="space-y-10">
+            <!-- Inhalte werden über JavaScript aufgebaut -->
+        </div>
+
+        <!-- Kapitel-Navigation am Ende -->
+        <nav aria-label="Kapitel-Navigation" class="mt-12 pt-6 border-t border-parchment-300 flex items-center justify-between no-print">
+            <a href="genesis-39.html" class="px-4 py-2 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-parchment-900 font-sans text-xs font-medium transition flex items-center gap-1.5 border border-parchment-300 shadow-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Kapitel 39</a>
+            <a href="index.html" class="px-5 py-2 rounded-lg bg-burgundy-800 hover:bg-burgundy-900 text-parchment-50 font-sans text-xs font-semibold tracking-wider uppercase transition shadow-sm border border-gold-600/40">Kapitel 37</a>
+            <a href="genesis-41.html" class="px-4 py-2 rounded-lg bg-parchment-200 hover:bg-parchment-300 text-parchment-900 font-sans text-xs font-medium transition flex items-center gap-1.5 border border-parchment-300 shadow-sm">Kapitel 41 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a>
+        </nav>
+
+    </main>
+
+    <!-- Fußzeile -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-12 border-t border-parchment-300 text-center text-xs font-sans text-stone-600">
+        <p class="font-serif italic text-sm text-parchment-800 mb-1">
+            „Sind nicht die Deutungen Gottes?“ (1. Mose 40,8)
+        </p>
+        <p>Interaktive Studienbibel · historische Einordnung, hebräische Wortherkunft und Kirchenväter.</p>
+    </footer>
+
+    <!-- Modal / Detail-Karte -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-parchment-50 border border-parchment-300 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden transform transition-all">
+            <div id="modal-header" class="px-6 py-4 bg-parchment-100 border-b border-parchment-300 flex items-center justify-between">
+                <span id="modal-badge" class="text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded"></span>
+                <button onclick="closeModal()" class="text-stone-500 hover:text-stone-900 p-1 rounded-lg hover:bg-parchment-200 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 font-serif text-parchment-900 space-y-4 max-h-[75vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ANWEISUNGEN (nicht löschen – gelten für jede Änderung an diesem Kapitel)
+        // ------------------------------------------
+        // • Behalte ALLE drei Kommentar-Ebenen bei:
+        //     history (Historisch), greek (Wortherkunft), fathers (Kirchenväter).
+        // • Kirchenväter: nur solche verwenden, die auch von Protestanten
+        //   anerkannt werden (z. B. Chrysostomus, Ambrosius, Augustinus, Hieronymus).
+        // • Die Anweisungen müssen nicht erneut genannt werden.
+        // ==========================================
+        // ==========================================
+        // INHALT: GENESIS 40
+        // ==========================================
+        const greekLexicon = {
+  mashqeh: { greek: `מַשְׁקֶה`, translit: `maschqe`, literal: `Mundschenk, „der zu trinken gibt“`,
+    meaning: `Partizip von <em>schaqa</em>, „tränken, zu trinken geben“. Der „Oberste der Mundschenke“ leitet die Getränkeversorgung des Hofes. Es war ein Vertrauensamt, denn er hatte Zugang zum Becher des Königs; am persischen Hof hatte Nehemia dieses Amt (Neh 1,11).`,
+    theology: `Das Bild vom Becher in der Hand des Pharao kehrt in V. 11, 13 und 21 wieder. Die Wiedereinsetzung des Mundschenks heißt schlicht: Er darf dem König wieder den Becher reichen.` },
+  saris: { greek: `סָרִיס`, translit: `saris`, literal: `Hofbeamter (später auch: Eunuch)`,
+    meaning: `Das Wort geht wohl auf akkadisch <em>ša rēši</em> zurück, „der zum Haupt (des Königs) Gehörige“. In späterer Zeit bezeichnet es oft einen Eunuchen (Jes 56,3–5); in Gen 37,36; 39,1 und 40,2.7 ist allgemein der Hofbeamte gemeint.`,
+    theology: `Dasselbe Wort steht für Potifar, der Josef einst ins Gefängnis brachte. Nun dient Josef zwei Hofbeamten, die selbst in Ungnade gefallen sind.` },
+  chata: { greek: `חָטְאוּ`, translit: `chatʾu`, literal: `sie verfehlten, sie sündigten`,
+    meaning: `Die Wurzel <em>chata</em> heißt „das Ziel verfehlen“ (vgl. Ri 20,16). In V. 1 ist ein Vergehen gegen den König gemeint; worin es bestand, sagt der Text nicht. Dasselbe Verb steht für die Sünde gegen Gott, so in Josefs Antwort an Potifars Frau (39,9).`,
+    theology: `Der Erzähler lässt die Schuld offen. Wichtig ist, dass Gott durch das Versagen zweier Fremder dem Unschuldigen im Gefängnis einen Weg öffnet.` },
+  pitron: { greek: `פִּתְרוֹן`, translit: `pitron`, literal: `Deutung, Auslegung`,
+    meaning: `Das Hauptwort <em>pitron</em> und das Verb <em>patar</em> („deuten“) stehen in der hebräischen Bibel nur in Gen 40–41. Wörtlich meint das Verb wohl ein „Auflösen“ des Rätsels. Aus Ägypten sind Traumbücher erhalten, die Bilder und Bedeutungen zuordnen.`,
+    theology: `Josef beruft sich nicht auf eine Kunst: „Sind nicht die Deutungen Gottes?“ Die Deutung ist Gabe, und er sagt sie auch dort, wo sie schlimm ist.` },
+  nasa: { greek: `נָשָׂא רֹאשׁ`, translit: `nasaʾ roʾsch`, literal: `das Haupt erheben`,
+    meaning: `<em>Nasaʾ</em> heißt „heben, tragen“. „Das Haupt erheben“ kann Begnadigung bedeuten, so bei Jojachin (2. Kön 25,27). Mit dem Zusatz „von dir“ (V. 19) heißt dieselbe Wendung: den Kopf abheben, enthaupten.`,
+    theology: `V. 13 und V. 19 sind fast wörtlich gleich gebaut, und doch lautet die eine Botschaft Leben, die andere Tod. In V. 20 „erhebt“ der Pharao beide Häupter am selben Tag.` },
+  zakar: { greek: `זָכַר`, translit: `zakar`, literal: `gedenken, sich erinnern`,
+    meaning: `Hebräisch „gedenken“ ist mehr als ein Gedanke: Man wendet sich dem zu, an den man denkt, und handelt. So gedenkt Gott Noahs (8,1) und Rahels (30,22). Das Gegenstück ist <em>schakach</em>, „vergessen“.`,
+    theology: `Josef bittet in V. 14 um dieses Gedenken, und in V. 23 steht dagegen: „er gedachte nicht an Josef, sondern vergaß ihn“. Dass Gott ihn nicht vergisst, zeigt erst das nächste Kapitel.` },
+  bor: { greek: `בּוֹר`, translit: `bor`, literal: `Grube, Zisterne, Kerker`,
+    meaning: `Dasselbe Wort wie in 37,20–24 für die leere Zisterne. In 40,15 nennt Josef auch das Gefängnis <em>bor</em>, ebenso 41,14 („sie ließen ihn eilends aus dem Kerker holen“). Im Alten Testament steht „Grube“ auch für das Totenreich.`,
+    theology: `Josef wird zweimal in eine Grube geworfen: von den Brüdern und dann ins Gefängnis. Beide Male wird er wieder heraufkommen.` },
+  ivri: { greek: `עִבְרִי`, translit: `ʿivri`, literal: `Hebräer`,
+    meaning: `Name für Angehörige des Volkes Israel, meist im Mund von Fremden oder im Gegenüber zu ihnen (39,14.17; 41,12). Die Herkunft ist umstritten: Man denkt an <em>Eber</em> (10,21), an <em>ʿavar</em> („hinübergehen“) oder an die <em>ʿapiru/Habiru</em> der Keilschrifttexte.`,
+    theology: `Vor Ägyptern nennt Josef sich Hebräer und seine Heimat „das Land der Hebräer“. Von seinen Brüdern spricht er nur als von Tätern ohne Namen: „gestohlen bin ich“.` },
+  talah: { greek: `תָּלָה עַל־עֵץ`, translit: `talah ʿal ʿetz`, literal: `an ein Holz hängen`,
+    meaning: `<em>Talah</em> heißt „aufhängen“. Gemeint ist meist das Aufhängen oder Pfählen eines Hingerichteten zur Schande (Jos 8,29; Est 7,9). Nach Dtn 21,22–23 soll der Leichnam am selben Tag abgenommen werden, denn ein Gehängter ist „von Gott verflucht“.`,
+    theology: `Das Holz ist hier der Ort der letzten Schande: ohne Bestattung, den Vögeln preisgegeben. Paulus liest Dtn 21,23 später von Christus her (Gal 3,13).` }
+};
+
+        const churchFathers = {
+  chrysostomus: { name: `Johannes Chrysostomus`, dates: `ca. 349–407`, role: `Bischof von Konstantinopel, Prediger`,
+    classificationNote: `Auch von Reformatoren wie Calvin geschätzt.`,
+    bio: `Er hielt über die Genesis eine Reihe von Homilien, darunter mehrere über die Josefsgeschichte. Er ist vor allem für die schlichte, am Wortsinn orientierte Auslegung bekannt.`,
+    focusInGen40: `Er bewundert, dass Josef selbst im Gefängnis auf die Traurigkeit der Mitgefangenen achtet. Die Deutung schreibt Josef Gott zu, und sein Vergessenwerden bei den Menschen heißt nicht, dass Gott ihn vergessen hätte. Die Lehre: Geduld in der Prüfung.` },
+  ambrosius: { name: `Ambrosius von Mailand`, dates: `ca. 339–397`, role: `Bischof von Mailand`,
+    classificationNote: `Auch von Luther und Calvin als Lehrer der Kirche angeführt.`,
+    bio: `Er verfasste die Schrift „De Ioseph patriarcha“, eine Auslegung der Josefsgeschichte als Lehre der Tugend.`,
+    focusInGen40: `Er liest Josef als Vorbild der Tugend, die sich im Leiden bewährt: Auch im Kerker bleibt er der Gerechte. Seinen Weg vom Kerker zur Erhöhung deutet er zugleich auf Christus hin.` },
+  augustinus: { name: `Augustinus von Hippo`, dates: `354–430`, role: `Bischof und Kirchenlehrer`,
+    classificationNote: `Von den Reformatoren besonders hoch geschätzt.`,
+    bio: `Er deutete Josef in seinen Predigten und Schriften typologisch, also als Vorausbild auf Christus.`,
+    focusInGen40: `In „Über den Wortlaut der Genesis“ (Buch 12) unterscheidet er leibliches, bildhaftes und geistiges Schauen. Träume gehören zum bildhaften Schauen und brauchen einen Geist, der sie deutet; Josef dient ihm als Beispiel. Zugleich liest er ihn als Typus Christi.` },
+  hieronymus: { name: `Hieronymus`, dates: `ca. 347–420`, role: `Gelehrter, Bibelübersetzer (Vulgata)`,
+    classificationNote: `Von den Reformatoren als Sprachgelehrter geschätzt.`,
+    bio: `Er übersetzte die Bibel aus dem Hebräischen ins Lateinische (Vulgata) und schrieb die „Hebräischen Fragen zur Genesis“.`,
+    focusInGen40: `Seine Vulgata gibt die „Hofbeamten“ mit <em>eunuchi</em>, die „Grube“ in V. 15 mit <em>lacus</em> und das „Holz“ in V. 19 mit <em>crux</em> („Kreuz“) wieder, in V. 22 mit <em>patibulum</em> („Galgen“).` }
+};
+
+        const studySections = [
+{
+  id: `gefaengnis`, sectionTitle: `Zwei Hofbeamte im Gefängnis`, sectionRange: `Gen 40,1–8`,
+  sectionIntro: `Zwei hohe Beamte des Pharao fallen in Ungnade und kommen in das Gefängnis, in dem Josef sitzt. Eines Nachts haben beide einen Traum; Josef bemerkt ihre Bedrückung und bietet an, die Träume zu deuten.`,
+  blocks: [
+  { verses: `1–4`,
+    bibleText: `<span class="verse-num">1</span>Und es geschah nach diesen Dingen, da versündigten sich der Mundschenk des Königs von Ägypten und der Bäcker an ihrem Herrn, dem König von Ägypten. <span class="verse-num">2</span>Und der Pharao wurde sehr zornig über seine beiden Hofbeamten, über den Obersten der Mundschenke und über den Obersten der Bäcker; <span class="verse-num">3</span>und er setzte sie in Gewahrsam in das Haus des Obersten der Leibwache, in das Gefängnis, an den Ort, wo Josef gefangen lag. <span class="verse-num">4</span>Und der Oberste der Leibwache bestellte Josef zu ihnen, und er diente ihnen; und sie waren einige Zeit in Gewahrsam.`,
+    commentary: {
+      history: `Mundschenk und Bäcker gehören zu den höchsten Hofämtern; der Mundschenk hatte ein Vertrauensamt, weil er Zugang zum Getränk des Königs hatte. Worin sich beide „versündigten“, sagt der Text nicht. Nach jüdischer Überlieferung (Raschi, im Anschluss an den Midrasch) fand man eine Fliege im Becher und einen Kiesel im Brot. Das „Haus des Obersten der Leibwache“ ist das Haus Potifars (37,36; 39,1); das Staatsgefängnis stand offenbar mit seinem Anwesen in Verbindung. Dass derselbe Mann, der Josef einsperren ließ, ihm nun die hohen Gefangenen anvertraut, lesen manche Ausleger als Zeichen, dass er den Vorwürfen seiner Frau nicht ganz glaubte.`,
+      greek: `Der „Mundschenk“ ist der <span class="greek-term" onclick="openGreek('mashqeh')">maschqe</span>, wörtlich „der zu trinken gibt“. Die „Hofbeamten“ heißen <span class="greek-term" onclick="openGreek('saris')">sarisim</span>; dasselbe Wort steht für Potifar. Dass sie sich „versündigten“ (<span class="greek-term" onclick="openGreek('chata')">chata</span>), meint ein Vergehen gegen den König. „Gewahrsam“ (<em>mischmar</em>) kommt von „bewachen“ und bezeichnet zunächst die Verwahrung, noch nicht die Strafe.`,
+      fathers: `<span class="father-link" onclick="openFather('chrysostomus')">Chrysostomus</span> weist darauf hin, dass die beiden erst „nach diesen Dingen“ ins Gefängnis kommen, also nachdem Josef schon dort ist; er sieht darin Gottes Führung, die Josef eine neue Aufgabe zuweist. <span class="father-link" onclick="openFather('hieronymus')">Hieronymus</span> gibt <em>sarisim</em> in der Vulgata mit <em>eunuchi</em> wieder („Verschnittene, Kämmerer“); gemeint ist am Hof zunächst schlicht der Beamte.` } },
+  { verses: `5–8`,
+    bibleText: `<span class="verse-num">5</span>Und sie hatten beide einen Traum, jeder seinen Traum in einer Nacht, jeder nach der Deutung seines Traumes, der Mundschenk und der Bäcker des Königs von Ägypten, die im Gefängnis gefangen lagen. <span class="verse-num">6</span>Und als Josef am Morgen zu ihnen hineinkam und sie ansah, siehe, da waren sie missmutig. <span class="verse-num">7</span>Und er fragte die Hofbeamten des Pharao, die mit ihm in Gewahrsam waren im Haus seines Herrn, und sprach: Warum sind eure Angesichter heute so traurig? <span class="verse-num">8</span>Und sie sprachen zu ihm: Wir haben einen Traum gehabt, und niemand ist da, der ihn deutet. Und Josef sprach zu ihnen: Sind nicht die Deutungen Gottes? Erzählt mir doch!`,
+    commentary: {
+      history: `Träume galten in Ägypten und Mesopotamien als mögliche Botschaften der Götter; es gab Traumbücher und berufsmäßige Deuter (vgl. 41,8). Aus Ägypten ist ein solches Traumbuch erhalten (Papyrus Chester Beatty III, 2. Jahrtausend v. Chr.). Im Gefängnis fehlen den beiden diese Fachleute: „niemand ist da, der ihn deutet“. Als ihr Diener sieht Josef jeden Morgen nach ihnen und bemerkt die Verstörung. Wie in Kap. 37 sind Träume das Mittel, durch das Gott seinen Plan andeutet.`,
+      greek: `<span class="greek-term" onclick="openGreek('pitron')">Pitron</span>, „Deutung“, und das Verb <em>patar</em> stehen in der hebräischen Bibel nur in Gen 40–41. Josef sagt „Gott“ (<em>Elohim</em>) und nicht den Gottesnamen JHWH; im ganzen Kapitel fällt der Name nicht, was zum Gespräch mit Ägyptern passt. „Missmutig“ (V. 6) bedeutet wörtlich etwa „verdrießlich, finster“.`,
+      fathers: `<span class="father-link" onclick="openFather('chrysostomus')">Chrysostomus</span> bewundert, dass Josef auch im Gefängnis auf die Traurigkeit anderer achtet, statt nur sein eigenes Los zu beklagen; die Deutung schreibt er nicht sich, sondern Gott zu. <span class="father-link" onclick="openFather('augustinus')">Augustinus</span> ordnet Träume dem bildhaften Schauen zu, das erst durch einen deutenden Geist zur Erkenntnis wird; als Beispiel nennt er Josefs Deutung von Pharaos Traum (Gen 41).` } }
+  ]
+},
+{
+  id: `traeume`, sectionTitle: `Die Träume und ihre Deutung`, sectionRange: `Gen 40,9–19`,
+  sectionIntro: `Der Mundschenk erzählt seinen Traum vom Weinstock; Josef deutet ihn auf Rettung und bittet um Fürsprache. Dann erzählt der Bäcker seinen Traum von den Körben, und dieselbe Zahl drei bedeutet für ihn den Tod.`,
+  blocks: [
+  { verses: `9–15`,
+    bibleText: `<span class="verse-num">9</span>Da erzählte der Oberste der Mundschenke Josef seinen Traum und sprach zu ihm: In meinem Traum, siehe, da war ein Weinstock vor mir; <span class="verse-num">10</span>und an dem Weinstock drei Reben; und er grünte, sein Blütentrieb schoss auf, seine Trauben wurden reif; <span class="verse-num">11</span>und der Becher des Pharao war in meiner Hand; und ich nahm die Trauben und presste sie aus in den Becher des Pharao und gab den Becher in des Pharao Hand. <span class="verse-num">12</span>Und Josef sprach zu ihm: Dies ist seine Deutung: Die drei Reben sind drei Tage; <span class="verse-num">13</span>in noch drei Tagen wird der Pharao dein Haupt erheben und dich wieder in deine Stelle einsetzen, und du wirst den Becher des Pharao in seine Hand geben nach der früheren Gewohnheit, als du sein Mundschenk warst. <span class="verse-num">14</span>Aber gedenke meiner bei dir, wenn es dir wohlgeht, und erweise doch Güte an mir und erwähne meiner bei dem Pharao und bringe mich aus diesem Haus heraus. <span class="verse-num">15</span>Denn gestohlen bin ich aus dem Land der Hebräer, und auch hier habe ich nichts getan, dass sie mich in den Kerker gesetzt haben.`,
+    commentary: {
+      history: `Wein war in Ägypten ein Getränk der Oberschicht; Wandbilder zeigen Weinlese und Keltern, und der Hof besaß eigene Weingärten. Dass der Mundschenk die Trauben unmittelbar in den Becher auspresst, ist ein Traumbild und kein Alltagsbrauch. Die Deutung folgt dem Bild: drei Ranken, drei Tage. Josefs Bitte (V. 14–15) ist die einzige Stelle, an der er in diesem Kapitel für sich selbst spricht. Er sagt „gestohlen“ und nennt die Brüder nicht; er bezeichnet sich als Hebräer, wie man ihn in Ägypten nennt (39,14.17).`,
+      greek: `<span class="greek-term" onclick="openGreek('nasa')">Nasaʾ roʾsch</span>, „das Haupt erheben“, bedeutet hier Begnadigung (vgl. 2. Kön 25,27). <span class="greek-term" onclick="openGreek('zakar')">Zakar</span>, „gedenken“, ist Josefs Bitte in V. 14. In V. 15 stehen <span class="greek-term" onclick="openGreek('ivri')">ʿivri</span>, „Hebräer“, und für das Gefängnis das Wort <span class="greek-term" onclick="openGreek('bor')">bor</span>, „Grube“: dasselbe Wort wie für die Zisterne in 37,24. „Gestohlen“ steht in verstärkter Form: „gestohlen, ja gestohlen wurde ich“.`,
+      fathers: `<span class="father-link" onclick="openFather('hieronymus')">Hieronymus</span> übersetzt V. 15 mit <em>furtim sublatus sum</em> („heimlich weggenommen wurde ich“) und gibt „Grube“ mit <em>lacus</em> wieder, wie sonst das hebräische <em>bor</em>. <span class="father-link" onclick="openFather('ambrosius')">Ambrosius</span> stellt Josef in „Über Josef“ als Vorbild der Tugend dar; auch im Kerker bleibt er der Gerechte, der nichts Unrechtes getan hat.` } },
+  { verses: `16–19`,
+    bibleText: `<span class="verse-num">16</span>Und der Oberste der Bäcker sah, dass er gut gedeutet hatte, und sprach zu Josef: Auch ich sah in meinem Traum, und siehe, drei Körbe mit Weißbrot waren auf meinem Haupt; <span class="verse-num">17</span>und im obersten Korb allerlei Backwerk für den Pharao, ein Werk des Bäckers; und die Vögel fraßen es aus dem Korb weg von meinem Haupt. <span class="verse-num">18</span>Und Josef antwortete und sprach: Dies ist seine Deutung: Die drei Körbe sind drei Tage; <span class="verse-num">19</span>in noch drei Tagen wird der Pharao dein Haupt von dir abheben und dich an ein Holz hängen, und die Vögel werden dein Fleisch von dir wegfressen.`,
+    commentary: {
+      history: `Lasten auf dem Kopf zu tragen entspricht ägyptischer Sitte; Herodot nennt es als Eigenart des Landes (II,35). Dass Vögel das Gebäck wegfressen, ist ein böses Zeichen, denn unbestattet zu bleiben und den Vögeln überlassen zu werden galt als größte Schande (vgl. Dtn 28,26). Die Hinrichtung hat zwei Teile: Enthauptung und Aufhängen (Pfählen) des Leichnams, wie es auch aus anderen altorientalischen Quellen bekannt ist. Der Bäcker wagt erst nach der guten Deutung zu erzählen; Josef verschweigt das Schlimme dennoch nicht.`,
+      greek: `Dieselbe Wendung <span class="greek-term" onclick="openGreek('nasa')">nasaʾ et-roʾsch</span> steht in V. 13 und V. 19: „der Pharao wird dein Haupt erheben“. Beim Mundschenk heißt das Begnadigung, beim Bäcker, mit dem Zusatz „von dir“, Enthauptung. Das Wort für „hängen“ ist <span class="greek-term" onclick="openGreek('talah')">talah</span>; „Holz“ (<em>ʿetz</em>) meint den Pfahl oder Galgen.`,
+      fathers: `<span class="father-link" onclick="openFather('hieronymus')">Hieronymus</span> gibt „Holz“ in V. 19 in der Vulgata mit <em>crux</em> („Kreuz“) wieder und in V. 22 mit <em>patibulum</em> („Galgen“). Dem lateinischen Leser lag damit der Gedanke an die Kreuzigung nahe, obwohl der hebräische Text nur von einem Holz spricht.` } }
+  ]
+},
+{
+  id: `vergessen`, sectionTitle: `Der dritte Tag und der vergessene Josef`, sectionRange: `Gen 40,20–23`,
+  sectionIntro: `Am Geburtstag des Pharao trifft ein, was Josef gedeutet hat. Der Mundschenk kehrt in sein Amt zurück, der Bäcker wird gehängt, und Josef bleibt im Gefängnis.`,
+  blocks: [
+  { verses: `20–23`,
+    bibleText: `<span class="verse-num">20</span>Und es geschah am dritten Tag, dem Geburtstag des Pharao, da machte er ein Mahl allen seinen Knechten; und er erhob das Haupt des Obersten der Mundschenke und das Haupt des Obersten der Bäcker inmitten seiner Knechte: <span class="verse-num">21</span>er setzte den Obersten der Mundschenke wieder in sein Mundschenkenamt ein, und er gab den Becher in des Pharao Hand; <span class="verse-num">22</span>und den Obersten der Bäcker ließ er aufhängen, wie Josef ihnen gedeutet hatte. <span class="verse-num">23</span>Aber der Oberste der Mundschenke gedachte nicht an Josef, sondern vergaß ihn.`,
+    commentary: {
+      history: `Königsfeste waren Anlass für Gnadenerweise; der Stein von Rosette (196 v. Chr.) nennt Feste zum Geburtstag des Königs, und Begnadigungen bei Herrscherfesten sind aus Ägypten bekannt. Der Pharao hält Gericht vor seinen Dienern, mitten im Mahl. Der Text kommentiert nicht, sondern vermerkt nur die Erfüllung: „wie Josef ihnen gedeutet hatte“. Das Kapitel endet im Schweigen: Josef bleibt noch zwei Jahre im Gefängnis (41,1). Die jüdische Auslegung (Raschi, nach dem Midrasch) sieht in Josefs Bitte an den Mundschenk ein zu großes Vertrauen auf Menschen, das die Zeit verlängert habe; andere Ausleger verstehen die Wartezeit als Gottes Zeitplan, der Josef erst durch Pharaos Traum (Kap. 41) hervorbringt.`,
+      greek: `Das Verb <span class="greek-term" onclick="openGreek('nasa')">nasaʾ</span> steht nun zum dritten Mal (V. 13, 19, 20): „er erhob das Haupt“ beider, bevor sich ihre Wege trennen. <span class="greek-term" onclick="openGreek('talah')">Talah</span>, „hängen“, bezeichnet das Ende des Bäckers. In V. 23 stehen <span class="greek-term" onclick="openGreek('zakar')">zakar</span>, „gedenken“, und <em>schakach</em>, „vergessen“, gegeneinander: Josefs Bitte aus V. 14 bleibt unerfüllt.`,
+      fathers: `<span class="father-link" onclick="openFather('chrysostomus')">Chrysostomus</span> macht aus der Szene eine Mahnung zur Geduld: Josef wird von Menschen vergessen, nicht aber von Gott, der seine Befreiung für die rechte Zeit vorbereitet. <span class="father-link" onclick="openFather('ambrosius')">Ambrosius</span> deutet Josefs Weg durch Erniedrigung zur Erhöhung als Vorbild für den Weg Christi, der durch Leiden in die Herrlichkeit führt.` } }
+  ]
+}
+];
+
+
+        // ==========================================
+        // ZUSTAND & STEUERUNG
+        // ==========================================
+        let activeFilters = { greek: true, history: true, fathers: true };
+        const CHAPTER = 40;
+        const NOTES_KEY = 'gen' + CHAPTER + '_notes';
+        let userNotes = {};
+        try { userNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch (e) {}
+
+        function renderStudy() {
+            const container = document.getElementById('study-container');
+            container.innerHTML = '';
+
+            studySections.forEach(section => {
+                const sectionEl = document.createElement('section');
+                sectionEl.id = section.id;
+                sectionEl.className = 'folio-page rounded-2xl border border-parchment-300 overflow-hidden scroll-mt-16';
+
+                let html = `
+                    <div class="bg-parchment-100/90 px-5 sm:px-8 py-5 border-b border-parchment-300">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-burgundy-900">
+                                ${section.sectionTitle}
+                            </h3>
+                            <span class="font-sans text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded bg-parchment-200 text-parchment-900 border border-parchment-300">
+                                ${section.sectionRange}
+                            </span>
+                        </div>
+                        <p class="font-serif italic text-stone-700 text-base mt-1.5">
+                            ${section.sectionIntro}
+                        </p>
+                    </div>
+                    <div class="divide-y divide-parchment-200">
+                `;
+
+                section.blocks.forEach((block, idx) => {
+                    const blockKey = `${section.id}-${idx}`;
+                    const savedNote = userNotes[blockKey] || '';
+
+                    let commentaryParts = [];
+                    if (activeFilters.history && block.commentary.history) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-amber-700/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-amber-800 block mb-0.5">Historischer & Jüdischer Kontext</span>
+                                <div class="text-stone-800">${block.commentary.history}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.greek && block.commentary.greek) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-sky-800/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-sky-900 block mb-0.5">Hebräischer Urtext & Wortbedeutung</span>
+                                <div class="text-stone-800">${block.commentary.greek}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.fathers && block.commentary.fathers) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-burgundy-800/70">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-800 block mb-0.5">Kirchenväter</span>
+                                <div class="text-stone-800">${block.commentary.fathers}</div>
+                            </div>
+                        `);
+                    }
+
+                    const commentaryHtml = commentaryParts.length > 0
+                        ? `<div class="space-y-3.5 font-serif italic text-[15.5px] sm:text-base leading-relaxed">${commentaryParts.join('')}</div>`
+                        : `<div class="font-sans text-xs text-stone-400 italic">Alle Kommentar-Ebenen sind ausgeblendet.</div>`;
+
+                    html += `
+                        <div class="p-5 sm:p-8 bg-parchment-50 max-w-4xl mx-auto">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-gold-700">
+                                    Genesis ${CHAPTER},${block.verses}
+                                </span>
+                                <button onclick="toggleNoteBox('${blockKey}')" class="text-xs font-sans text-stone-400 hover:text-burgundy-800 flex items-center gap-1 transition no-print">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    ${savedNote ? 'Notiz bearbeiten' : 'Notiz'}
+                                </button>
+                            </div>
+                            <p class="font-serif text-xl sm:text-[21px] leading-[1.8] text-parchment-900 mb-5">
+                                ${block.bibleText}
+                            </p>
+                            <div class="bg-parchment-100/80 rounded-xl p-4 sm:p-5 border border-parchment-300/80">
+                                ${commentaryHtml}
+                            </div>
+                            ${renderNoteArea(blockKey, savedNote)}
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                sectionEl.innerHTML = html;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function renderNoteArea(blockKey, savedNote) {
+            const isHidden = savedNote ? '' : 'hidden';
+            return `
+                <div id="note-box-${blockKey}" class="${isHidden} mt-4 pt-3 border-t border-parchment-200 no-print">
+                    <label class="block font-sans text-[11px] font-medium text-stone-500 mb-1">Eigene Studiennotiz:</label>
+                    <textarea 
+                        onchange="saveNote('${blockKey}', this.value)"
+                        onkeyup="saveNote('${blockKey}', this.value)"
+                        rows="2" 
+                        placeholder="Deine Gedanken..."
+                        class="w-full rounded-lg bg-white border border-parchment-300 p-2 text-xs font-sans text-parchment-900 focus:outline-none focus:border-gold-600"
+                    >${savedNote}</textarea>
+                </div>
+            `;
+        }
+
+        function toggleNoteBox(blockKey) {
+            const box = document.getElementById(`note-box-${blockKey}`);
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) box.querySelector('textarea').focus();
+            }
+        }
+
+        function saveNote(blockKey, text) {
+            if (text.trim() === '') delete userNotes[blockKey];
+            else userNotes[blockKey] = text;
+            try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch (e) {}
+        }
+
+        function toggleFilter(type) {
+            activeFilters[type] = !activeFilters[type];
+            const btn = document.getElementById(`filter-${type}`);
+            if (activeFilters[type]) btn.classList.remove('opacity-45', 'line-through');
+            else btn.classList.add('opacity-45', 'line-through');
+            renderStudy();
+        }
+
+        function openGreek(key) {
+            const item = greekLexicon[key];
+            if (!item) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Hebräisches Original';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-sky-900/10 text-sky-900 border border-sky-800/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <div class="text-3xl font-serif font-bold text-greek-800">${item.greek}</div>
+                    <div class="text-sm font-sans text-stone-500 mt-0.5">Umschrift: <span class="italic font-medium text-stone-700">${item.translit}</span> · Wörtlich: <span class="font-medium text-stone-700">${item.literal}</span></div>
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Bedeutung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${item.meaning}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-1">Theologische Tiefe</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${item.theology}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        // Schwerpunkt-Text: Feld heißt je Kapitel anders (focusInMtN)
+        function fatherFocus(f) {
+            const k = Object.keys(f).find(x => x === 'focus' || x.startsWith('focusIn'));
+            return k ? f[k] : '';
+        }
+
+        function openFather(key) {
+            const father = churchFathers[key];
+            if (!father) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Kirchenväter';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-red-900/10 text-burgundy-900 border border-red-900/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <h3 class="text-2xl font-display font-bold text-burgundy-900">${father.name}</h3>
+                    <div class="text-xs font-sans text-stone-600 mt-0.5">${father.dates} · ${father.role}</div>
+                    ${father.classificationNote ? `<p class="text-xs font-sans text-burgundy-800 mt-1.5 font-medium">${father.classificationNote}</p>` : ''}
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Biografie & Einordnung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${father.bio}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-gold-700 mb-1">Schwerpunkt in Gen ${CHAPTER}</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${fatherFocus(father)}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        function openGlossaryModal() {
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Lexikon & Kirchenväter';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-amber-900/10 text-amber-900 border border-amber-800/30';
+            
+            let greekList = Object.entries(greekLexicon).map(([k, v]) => `
+                <button onclick="openGreek('${k}')" class="text-left p-2.5 rounded-lg bg-white hover:bg-sky-50 border border-parchment-300 transition flex flex-col">
+                    <span class="font-serif font-bold text-greek-800 text-base">${v.greek}</span>
+                    <span class="font-sans text-[11px] text-stone-500">${v.translit}</span>
+                </button>
+            `).join('');
+
+            let fathersList = Object.entries(churchFathers).map(([k, f]) => `
+                <button onclick="openFather('${k}')" class="text-left p-2.5 rounded-lg bg-white hover:bg-amber-50 border border-parchment-300 transition flex flex-col">
+                    <span class="font-display font-bold text-burgundy-900 text-base">${f.name}</span>
+                    <span class="font-sans text-[11px] text-stone-500">${f.dates} · ${f.role}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('modal-body').innerHTML = `
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-sky-900 mb-2">Hebräische Begriffe</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${greekList}</div>
+                </div>
+                <div class="pt-3 border-t border-parchment-200">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-1">Kirchenväter</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${fathersList}</div>
+                </div>
+            `;
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'detail-modal') closeModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderStudy);
+    </script>
+</body>
+</html>
