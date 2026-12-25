@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Bibelstudium - Genesis & Matthäusevangelium</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Edle Serifenschrift) & Inter (Klare UI-Schrift) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Konfiguration exakt nach dem Screenshot -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // Dunkler Espresso/Obsidian-Modus (Standard aus dem Screenshot)
+            espresso: {
+              bg: '#14110C',
+              deep: '#110E0A',
+              card: '#1C1712',
+              cardHover: '#221C16',
+              border: '#3A3024',
+              borderStrong: '#45392B',
+            },
+            // Helles Pergament (Optional über Sonnen-Button umschaltbar)
+            parchment: {
+              bg: '#FAF6F0',
+              card: '#FFFFFF',
+              border: '#E5DCCD',
+              ink: '#211B14',
+              muted: '#6B6052',
+            },
+            // Warme Typografie-Farben
+            ivory: '#EDE6D6',
+            sand: '#A89F8F',
+            // Akzentfarben aus dem Screenshot
+            terracotta: {
+              DEFAULT: '#8A431E',
+              mid: '#9E4E23',
+              hover: '#B05A2A',
+            },
+            ochre: {
+              DEFAULT: '#D48A3B',
+              deep: '#C98234',
+            },
+            greek: {
+              DEFAULT: '#3B82B6',
+              light: '#5BA4CF',
+            },
+            fathers: {
+              DEFAULT: '#A8533E',
+              light: '#C46A52',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 8px 30px -6px rgba(0, 0, 0, 0.45)',
+            'editorial-light': '0 6px 24px -4px rgba(33, 27, 20, 0.08)',
+            terracotta: '0 4px 14px -2px rgba(138, 67, 30, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Sanfte Einblend-Animation beim Wechseln zwischen Buch- und Kapitelansicht */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-enter {
+      animation: fadeSlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Feine Auswahlfarbe */
+    ::selection {
+      background-color: rgba(212, 138, 59, 0.3);
+      color: #EDE6D6;
+    }
+  </style>
+</head>
+<body class="bg-parchment-bg text-parchment-ink dark:bg-espresso-bg dark:text-ivory font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Obere dezente Header-Leiste -->
+  <header class="w-full max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-4 flex items-center justify-between border-b border-parchment-border/80 dark:border-espresso-border/60">
+    <button type="button" id="brand-home-btn" class="flex items-center gap-3 group cursor-pointer text-left">
+      <span class="w-9 h-9 rounded-full bg-terracotta/15 dark:bg-terracotta/25 border border-terracotta/40 flex items-center justify-center text-terracotta-mid dark:text-ochre transition-transform duration-300 group-hover:scale-105">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-serif text-xl sm:text-2xl font-semibold leading-none tracking-wide text-parchment-ink dark:text-ivory">
+          Mein Bibelstudium
+        </span>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-parchment-muted dark:text-sand mt-1">
+          Text · Hintergrund · Auslegung
+        </span>
+      </div>
+    </button>
+
+    <!-- Dekorative / informative Themen-Pills auf größeren Bildschirmen -->
+    <div class="hidden sm:flex items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-greek/10 dark:bg-greek/15 text-greek dark:text-greek-light border border-greek/35">
+        <span class="w-2 h-2 rounded-full bg-greek"></span>
+        Griechisch
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-ochre/10 dark:bg-ochre/15 text-ochre-deep dark:text-ochre border border-ochre/35">
+        <span class="w-2 h-2 rounded-full bg-ochre"></span>
+        Historie
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-fathers/10 dark:bg-fathers/15 text-fathers dark:text-fathers-light border border-fathers/35">
+        <span class="w-2 h-2 rounded-full bg-fathers"></span>
+        Kirchenväter
+      </span>
+    </div>
+  </header>
+
+  <!-- Hauptinhalt -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+
+    <!-- ========================================== -->
+    <!-- ANSICHT 1: BÜCHER-ÜBERSICHT (STARTANSICHT) -->
+    <!-- ========================================== -->
+    <div id="books-view" class="view-enter">
+      <!-- Einleitender Titelbereich -->
+      <section class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <p class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-ochre-deep dark:text-ochre mb-3">
+          Altes &amp; Neues Testament · Persönliches Studium
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment-ink dark:text-ivory tracking-tight mb-3">
+          Bibelstudium
+        </h1>
+        <p class="text-sm sm:text-base text-parchment-muted dark:text-sand font-light leading-relaxed mb-6">
+          Wähle ein Buch aus, um Kapitel für Kapitel mit Blick auf den hebräischen bzw. griechischen Urtext, historischen Kontext und die Auslegung der Kirchenväter zu studieren.
+        </p>
+
+        <!-- Dezenter Leitvers -->
+        <figure class="py-3.5 px-5 border-t border-b border-parchment-border/80 dark:border-espresso-border/80 max-w-xl mx-auto">
+          <blockquote class="font-serif italic text-lg sm:text-xl text-parchment-ink/90 dark:text-ivory/90 leading-relaxed">
+            „Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.“
+          </blockquote>
+          <figcaption class="mt-1.5 text-[11px] tracking-[0.2em] uppercase text-ochre-deep dark:text-ochre font-medium">
+            Psalm 119,105
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Bücher-Grid: Genesis & Matthäusevangelium nebeneinander -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <!-- Buch-Karte 1: Genesis (1. Buch Mose) -->
+        <button
+          id="open-genesis-btn"
+          data-open-book="genesis"
+          type="button"
+          class="group text-left bg-parchment-card dark:bg-espresso-card hover:dark:bg-espresso-cardHover rounded-2xl border border-parchment-border dark:border-espresso-border hover:border-ochre/70 dark:hover:border-ochre/60 shadow-editorial-light dark:shadow-editorial hover:-translate-y-1 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden"
+        >
+          <!-- Feine vertikale Akzentlinie -->
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-ochre via-terracotta to-fathers opacity-85 group-hover:w-1.5 transition-all duration-300"></div>
+
+          <div>
+            <!-- Überzeile / Kicker -->
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-ochre-deep dark:text-ochre">
+                Altes Testament · 50 Kapitel
+              </span>
+              <span class="w-9 h-9 shrink-0 rounded-full bg-parchment-bg dark:bg-espresso-deep border border-parchment-border dark:border-espresso-borderStrong flex items-center justify-center text-parchment-muted dark:text-sand group-hover:text-ivory group-hover:bg-terracotta group-hover:border-terracotta transition-all duration-300">
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Buchtitel -->
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-ink dark:text-ivory group-hover:text-terracotta-mid dark:group-hover:text-ochre transition-colors">
+              Genesis
+            </h2>
+            <p class="text-xs uppercase tracking-[0.16em] text-parchment-muted dark:text-sand mt-1">
+              1. Buch Mose
+            </p>
+
+            <!-- Themen-Badges -->
+            <div class="flex flex-wrap items-center gap-2 mt-4 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-greek/10 dark:bg-greek/15 text-greek dark:text-greek-light border border-greek/35">
+                <span class="w-2 h-2 rounded-full bg-greek"></span>
+                Hebräisch
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-ochre/10 dark:bg-ochre/15 text-ochre-deep dark:text-ochre border border-ochre/35">
+                <span class="w-2 h-2 rounded-full bg-ochre"></span>
+                Historie
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-fathers/10 dark:bg-fathers/15 text-fathers dark:text-fathers-light border border-fathers/35">
+                <span class="w-2 h-2 rounded-full bg-fathers"></span>
+                Kirchenväter
+              </span>
+            </div>
+
+            <!-- Beschreibung -->
+            <p class="text-sm sm:text-[15px] text-parchment-muted dark:text-sand leading-relaxed">
+              Die Urgeschichte, die Erzväter Abraham, Isaak und Jakob sowie die Geschichte Josefs.
+            </p>
+          </div>
+
+          <!-- Fortschrittsbalken & Zuletzt gelesen (Genesis) -->
+          <div class="mt-7 pt-5 border-t border-parchment-border/80 dark:border-espresso-border w-full">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span id="card-progress-text-genesis" class="font-medium text-parchment-ink dark:text-ivory">0 von 50 Kapiteln gelesen</span>
+              <span id="card-progress-percent-genesis" class="text-ochre-deep dark:text-ochre font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-parchment-bg dark:bg-espresso-deep rounded-full overflow-hidden border border-parchment-border dark:border-espresso-border">
+              <div id="card-progress-bar-genesis" class="h-full bg-gradient-to-r from-terracotta to-ochre rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div id="card-last-read-genesis" class="hidden mt-3 text-xs text-ochre-deep dark:text-ochre font-medium items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+              <span id="card-last-read-text-genesis">Zuletzt gelesen: Kapitel 1</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Buch-Karte 2: Matthäusevangelium -->
+        <button
+          id="open-matthaeus-btn"
+          data-open-book="matthaeus"
+          type="button"
+          class="group text-left bg-parchment-card dark:bg-espresso-card hover:dark:bg-espresso-cardHover rounded-2xl border border-parchment-border dark:border-espresso-border hover:border-ochre/70 dark:hover:border-ochre/60 shadow-editorial-light dark:shadow-editorial hover:-translate-y-1 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden"
+        >
+          <!-- Feine vertikale Akzentlinie -->
+          <div class="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-ochre via-terracotta to-fathers opacity-85 group-hover:w-1.5 transition-all duration-300"></div>
+
+          <div>
+            <!-- Überzeile / Kicker -->
+            <div class="flex items-start justify-between gap-4 mb-4">
+              <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-ochre-deep dark:text-ochre">
+                Neues Testament · 28 Kapitel
+              </span>
+              <span class="w-9 h-9 shrink-0 rounded-full bg-parchment-bg dark:bg-espresso-deep border border-parchment-border dark:border-espresso-borderStrong flex items-center justify-center text-parchment-muted dark:text-sand group-hover:text-ivory group-hover:bg-terracotta group-hover:border-terracotta transition-all duration-300">
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Buchtitel -->
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-ink dark:text-ivory group-hover:text-terracotta-mid dark:group-hover:text-ochre transition-colors">
+              Matthäusevangelium
+            </h2>
+            <p class="text-xs uppercase tracking-[0.16em] text-parchment-muted dark:text-sand mt-1">
+              Evangelium nach Matthäus
+            </p>
+
+            <!-- Themen-Badges -->
+            <div class="flex flex-wrap items-center gap-2 mt-4 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-greek/10 dark:bg-greek/15 text-greek dark:text-greek-light border border-greek/35">
+                <span class="w-2 h-2 rounded-full bg-greek"></span>
+                Griechisch
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-ochre/10 dark:bg-ochre/15 text-ochre-deep dark:text-ochre border border-ochre/35">
+                <span class="w-2 h-2 rounded-full bg-ochre"></span>
+                Historie
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-fathers/10 dark:bg-fathers/15 text-fathers dark:text-fathers-light border border-fathers/35">
+                <span class="w-2 h-2 rounded-full bg-fathers"></span>
+                Kirchenväter
+              </span>
+            </div>
+
+            <!-- Beschreibung -->
+            <p class="text-sm sm:text-[15px] text-parchment-muted dark:text-sand leading-relaxed">
+              Das Leben, die Lehren, die Gleichnisse und das Erlösungswerk Jesu Christi.
+            </p>
+          </div>
+
+          <!-- Fortschrittsbalken & Zuletzt gelesen (Matthäus) -->
+          <div class="mt-7 pt-5 border-t border-parchment-border/80 dark:border-espresso-border w-full">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span id="card-progress-text-matthaeus" class="font-medium text-parchment-ink dark:text-ivory">0 von 28 Kapiteln gelesen</span>
+              <span id="card-progress-percent-matthaeus" class="text-ochre-deep dark:text-ochre font-semibold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-parchment-bg dark:bg-espresso-deep rounded-full overflow-hidden border border-parchment-border dark:border-espresso-border">
+              <div id="card-progress-bar-matthaeus" class="h-full bg-gradient-to-r from-terracotta to-ochre rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div id="card-last-read-matthaeus" class="hidden mt-3 text-xs text-ochre-deep dark:text-ochre font-medium items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+              <span id="card-last-read-text-matthaeus">Zuletzt gelesen: Kapitel 1</span>
+            </div>
+          </div>
+        </button>
+      </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ANSICHT 2: KAPITELAUSWAHL (DYNAMISCH)      -->
+    <!-- ========================================== -->
+    <div id="chapters-view" class="hidden">
+      <!-- Navigationsleiste im Stil des Screenshots mit '← ÜBERSICHT'-Button -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <button
+          id="back-to-books-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-hover text-ivory text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] shadow-terracotta transition-all duration-200 cursor-pointer"
+        >
+          <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+          </svg>
+          Übersicht
+        </button>
+
+        <!-- Zuletzt gelesen Direktlink -->
+        <a
+          id="last-read-link"
+          href="#"
+          class="hidden items-center gap-2 px-4 py-2 rounded-lg bg-parchment-card dark:bg-espresso-card border border-ochre/45 text-ochre-deep dark:text-ochre text-xs sm:text-sm font-medium hover:bg-ochre/10 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          <span id="last-read-text">Zuletzt: Kap. 1</span>
+        </a>
+      </div>
+
+      <!-- Haupt-Karte für die Kapitelauswahl -->
+      <section class="bg-parchment-card dark:bg-espresso-card rounded-2xl border border-parchment-border dark:border-espresso-border shadow-editorial-light dark:shadow-editorial p-6 sm:p-8 transition-colors duration-300">
+        <!-- Kopfzeile der Karte -->
+        <div class="pb-6 mb-6 border-b border-parchment-border dark:border-espresso-border">
+          <p id="chapter-view-kicker" class="text-[11px] font-medium uppercase tracking-[0.2em] text-ochre-deep dark:text-ochre">
+            Neues Testament · Mt 1–28
+          </p>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-1.5">
+            <div>
+              <h2 id="chapter-view-title" class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-ink dark:text-ivory leading-tight">
+                Matthäusevangelium
+              </h2>
+              <p class="text-xs sm:text-sm text-parchment-muted dark:text-sand mt-1.5">
+                Wähle ein Kapitel aus. Geöffnete Kapitel zählen als gelesen; mit dem kleinen Häkchen kannst du das ändern.
+              </p>
+              <!-- Dynamische Themen-Badges -->
+              <div class="flex flex-wrap items-center gap-2 mt-3">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-greek/10 dark:bg-greek/15 text-greek dark:text-greek-light border border-greek/35">
+                  <span class="w-2 h-2 rounded-full bg-greek"></span>
+                  <span id="chapter-view-lang-badge">Griechisch</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-ochre/10 dark:bg-ochre/15 text-ochre-deep dark:text-ochre border border-ochre/35">
+                  <span class="w-2 h-2 rounded-full bg-ochre"></span>
+                  Historie
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-fathers/10 dark:bg-fathers/15 text-fathers dark:text-fathers-light border border-fathers/35">
+                  <span class="w-2 h-2 rounded-full bg-fathers"></span>
+                  Kirchenväter
+                </span>
+              </div>
+            </div>
+
+            <!-- Fortschrittsanzeige -->
+            <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
+              <div class="flex items-center gap-3 text-xs sm:text-sm">
+                <span id="progress-text" class="text-parchment-ink dark:text-ivory font-medium">0 / 28 gelesen</span>
+                <button
+                  id="reset-progress"
+                  type="button"
+                  class="hidden text-xs text-parchment-muted dark:text-sand hover:text-terracotta-mid dark:hover:text-ochre transition-colors underline underline-offset-4 cursor-pointer"
+                >
+                  Zurücksetzen
+                </button>
+              </div>
+              <div class="w-40 h-2 bg-parchment-bg dark:bg-espresso-deep rounded-full overflow-hidden border border-parchment-border dark:border-espresso-border">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta to-ochre rounded-full transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suchfeld im edlen dunklen Stil -->
+          <div class="relative w-full sm:w-72 mt-5">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-parchment-muted dark:text-sand pointer-events-none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              id="chapter-search"
+              type="text"
+              inputmode="numeric"
+              placeholder="Kapitel suchen…"
+              aria-label="Kapitel suchen"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-parchment-bg dark:bg-espresso-deep border border-parchment-border dark:border-espresso-borderStrong text-sm text-parchment-ink dark:text-ivory placeholder-parchment-muted/70 dark:placeholder-sand/60 focus:outline-none focus:ring-2 focus:ring-ochre/35 focus:border-ochre transition-all"
+            >
+          </div>
+        </div>
+
+        <!-- Kapitel-Grid: wird dynamisch für Genesis (1–50) oder Matthäus (1–28) gerendert -->
+        <div id="kapitel-grid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3"></div>
+
+        <!-- Hinweis bei leerer Suche -->
+        <div id="empty-search" class="hidden text-center py-10 text-parchment-muted dark:text-sand text-sm">
+          Kein Kapitel mit dieser Nummer gefunden.
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Schwebender Light/Dark-Mode-Schalter unten rechts (exakt wie das Sonnen-Symbol im Screenshot) -->
+  <button
+    id="theme-toggle"
+    type="button"
+    aria-label="Light- / Dark-Mode umschalten"
+    title="Erscheinungsbild umschalten"
+    class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-parchment-card dark:bg-espresso-card border border-parchment-border dark:border-espresso-borderStrong text-ochre-deep dark:text-ochre shadow-editorial-light dark:shadow-editorial hover:border-ochre hover:scale-105 active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
+  >
+    <!-- Sonne (sichtbar im dunklen Espresso-Modus) -->
+    <svg id="icon-sun" class="w-5 h-5 hidden dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2"/><path d="M12 20v2"/>
+      <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+      <path d="M2 12h2"/><path d="M20 12h2"/>
+      <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+    </svg>
+    <!-- Mond (sichtbar im hellen Pergament-Modus) -->
+    <svg id="icon-moon" class="w-5 h-5 block dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </svg>
+  </button>
+
+  <!-- Dezenter Footer -->
+  <footer class="w-full max-w-4xl mx-auto px-5 sm:px-8 py-8 mt-auto border-t border-parchment-border/70 dark:border-espresso-border/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-parchment-muted dark:text-sand/80">
+    <p class="font-serif italic text-base text-parchment-ink/80 dark:text-ivory/80">
+      „Alles hat seine Zeit.“
+    </p>
+    <p>Mein Bibelstudium · Genesis &amp; Matthäusevangelium</p>
+  </footer>
+
+  <!-- Logik: Zweistufige Navigation (Genesis & Matthäus), Default Dark Mode, Suche & localStorage -->
+  <script>
+    (function () {
+      const STORAGE_THEME = 'bibelstudium_theme';
+
+      // Konfiguration aller verfügbaren Bücher
+      const BOOKS = {
+        genesis: {
+          id: 'genesis',
+          title: 'Genesis',
+          kicker: 'Altes Testament · 1. Buch Mose · Gen 1–50',
+          language: 'Hebräisch',
+          totalChapters: 50,
+          filePrefix: 'genesis-',
+          digits: 2,
+          storageRead: 'bibelstudium_genesis_read',
+          storageLast: 'bibelstudium_genesis_last',
+        },
+        matthaeus: {
+          id: 'matthaeus',
+          title: 'Matthäusevangelium',
+          kicker: 'Neues Testament · Mt 1–28',
+          language: 'Griechisch',
+          totalChapters: 28,
+          filePrefix: 'matthaeus-',
+          storageRead: 'bibelstudium_matthaeus_read',
+          storageLast: 'bibelstudium_matthaeus_last',
+        }
+      };
+
+      let currentBookId = 'matthaeus';
+
+      // Speicher mit Ersatz: Falls localStorage blockiert ist (z. B. in Datei-Vorschauen),
+      // werden die Werte zumindest bis zum Schließen der Seite im Arbeitsspeicher gehalten.
+      const memory = {};
+
+      function readStore(key) {
+        if (key in memory) return memory[key];
+        try {
+          return localStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStore(key, value) {
+        try {
+          localStorage.setItem(key, value);
+          delete memory[key];
+        } catch (e) {
+          memory[key] = value;
+        }
+      }
+
+      function getReadChapters(bookId) {
+        try {
+          const stored = JSON.parse(readStore(BOOKS[bookId].storageRead) || '[]');
+          return Array.isArray(stored) ? stored : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveReadChapters(bookId, list) {
+        writeStore(BOOKS[bookId].storageRead, JSON.stringify(list));
+      }
+
+      function getLastRead(bookId) {
+        return readStore(BOOKS[bookId].storageLast);
+      }
+
+      function saveLastRead(bookId, ch) {
+        writeStore(BOOKS[bookId].storageLast, String(ch));
+      }
+
+      // --- Elemente referenzieren ---
+      const booksView = document.getElementById('books-view');
+      const chaptersView = document.getElementById('chapters-view');
+      const backToBooksBtn = document.getElementById('back-to-books-btn');
+      const brandHomeBtn = document.getElementById('brand-home-btn');
+
+      const chapterViewKicker = document.getElementById('chapter-view-kicker');
+      const chapterViewTitle = document.getElementById('chapter-view-title');
+      const chapterViewLangBadge = document.getElementById('chapter-view-lang-badge');
+      const kapitelGrid = document.getElementById('kapitel-grid');
+      const searchInput = document.getElementById('chapter-search');
+      const emptySearch = document.getElementById('empty-search');
+
+      const progressText = document.getElementById('progress-text');
+      const progressBar = document.getElementById('progress-bar');
+      const resetBtn = document.getElementById('reset-progress');
+      const lastReadLink = document.getElementById('last-read-link');
+      const lastReadText = document.getElementById('last-read-text');
+
+      // --- Kapitel-Grid für ein Buch aufbauen ---
+      function buildChapterGrid(bookId) {
+        const book = BOOKS[bookId];
+        kapitelGrid.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 1; i <= book.totalChapters; i++) {
+          const item = document.createElement('div');
+          item.className = 'chapter-item relative group';
+          item.dataset.chapter = String(i);
+          item.innerHTML = `
+            <a href="${book.filePrefix}${String(i).padStart(book.digits || 1, '0')}.html" class="kapitel-btn flex flex-col items-center justify-center py-4 px-2 rounded-xl bg-parchment-bg dark:bg-espresso-deep border border-parchment-border dark:border-espresso-border text-parchment-ink dark:text-ivory hover:border-ochre hover:dark:bg-espresso-cardHover hover:-translate-y-0.5 transition-all duration-200">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-parchment-muted dark:text-sand group-hover:text-ochre transition-colors">Kapitel</span>
+              <span class="font-serif text-2xl font-semibold mt-0.5 leading-none">${i}</span>
+            </a>
+            <button
+              type="button"
+              data-check="${i}"
+              aria-label="Kapitel ${i} als gelesen markieren"
+              title="Als gelesen markieren"
+              class="read-toggle absolute top-1.5 right-1.5 w-6 h-6 rounded-full flex items-center justify-center text-parchment-border dark:text-espresso-borderStrong hover:text-ochre transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </button>
+          `;
+          fragment.appendChild(item);
+        }
+
+        kapitelGrid.appendChild(fragment);
+      }
+
+      // --- Fortschritt für beide Buch-Karten auf der Startseite aktualisieren ---
+      function renderAllBookCards() {
+        Object.keys(BOOKS).forEach((bookId) => {
+          const book = BOOKS[bookId];
+          const readList = getReadChapters(bookId);
+          const count = readList.length;
+          const percent = Math.round((count / book.totalChapters) * 100);
+
+          const textEl = document.getElementById(`card-progress-text-${bookId}`);
+          const pctEl = document.getElementById(`card-progress-percent-${bookId}`);
+          const barEl = document.getElementById(`card-progress-bar-${bookId}`);
+          const lastWrap = document.getElementById(`card-last-read-${bookId}`);
+          const lastText = document.getElementById(`card-last-read-text-${bookId}`);
+
+          if (textEl) textEl.textContent = `${count} von ${book.totalChapters} Kapiteln gelesen`;
+          if (pctEl) pctEl.textContent = `${percent}%`;
+          if (barEl) barEl.style.width = `${percent}%`;
+
+          const last = getLastRead(bookId);
+          if (last && lastWrap && lastText) {
+            lastText.textContent = `Zuletzt gelesen: Kapitel ${last}`;
+            lastWrap.classList.remove('hidden');
+            lastWrap.classList.add('flex');
+          }
+        });
+      }
+
+      // --- Fortschritt & Checkmarks in der aktiven Kapitel-Ansicht aktualisieren ---
+      function renderActiveBookProgress() {
+        const book = BOOKS[currentBookId];
+        const readList = getReadChapters(currentBookId);
+        const count = readList.length;
+        const percent = Math.round((count / book.totalChapters) * 100);
+
+        progressText.textContent = `${count} / ${book.totalChapters} gelesen`;
+        progressBar.style.width = `${percent}%`;
+
+        if (count > 0) {
+          resetBtn.classList.remove('hidden');
+        } else {
+          resetBtn.classList.add('hidden');
+        }
+
+        // Zuletzt gelesen Direktlink aktualisieren
+        const last = getLastRead(currentBookId);
+        if (last) {
+          lastReadLink.href = `${book.filePrefix}${String(last).padStart(book.digits || 1, '0')}.html`;
+          lastReadText.textContent = `Zuletzt gelesen: Kap. ${last}`;
+          lastReadLink.classList.remove('hidden');
+          lastReadLink.classList.add('inline-flex');
+        } else {
+          lastReadLink.classList.add('hidden');
+          lastReadLink.classList.remove('inline-flex');
+        }
+
+        // Checkmark-Zustände
+        kapitelGrid.querySelectorAll('.chapter-item').forEach((item) => {
+          const ch = Number(item.dataset.chapter);
+          const link = item.querySelector('.kapitel-btn');
+          const btn = item.querySelector('.read-toggle');
+          const isRead = readList.includes(ch);
+
+          if (isRead) {
+            btn.classList.add('text-ochre-deep', 'dark:text-ochre');
+            btn.classList.remove('text-parchment-border', 'dark:text-espresso-borderStrong');
+            link.classList.add('border-ochre/60', 'bg-ochre/10', 'dark:bg-ochre/10');
+            link.classList.remove('border-parchment-border', 'dark:border-espresso-border');
+          } else {
+            btn.classList.remove('text-ochre-deep', 'dark:text-ochre');
+            btn.classList.add('text-parchment-border', 'dark:text-espresso-borderStrong');
+            link.classList.remove('border-ochre/60', 'bg-ochre/10', 'dark:bg-ochre/10');
+            link.classList.add('border-parchment-border', 'dark:border-espresso-border');
+          }
+        });
+
+        renderAllBookCards();
+      }
+
+      // --- Ansicht öffnen / wechseln ---
+      function openBook(bookId) {
+        currentBookId = bookId;
+        const book = BOOKS[bookId];
+
+        chapterViewKicker.textContent = book.kicker;
+        chapterViewTitle.textContent = book.title;
+        chapterViewLangBadge.textContent = book.language;
+        searchInput.placeholder = `Kapitel suchen (1–${book.totalChapters})…`;
+        searchInput.value = '';
+        emptySearch.classList.add('hidden');
+
+        buildChapterGrid(bookId);
+        renderActiveBookProgress();
+
+        booksView.classList.add('hidden');
+        chaptersView.classList.remove('hidden');
+        chaptersView.classList.remove('view-enter');
+        void chaptersView.offsetWidth;
+        chaptersView.classList.add('view-enter');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showBooksView() {
+        renderAllBookCards();
+        chaptersView.classList.add('hidden');
+        booksView.classList.remove('hidden');
+        booksView.classList.remove('view-enter');
+        void booksView.offsetWidth;
+        booksView.classList.add('view-enter');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Event-Listener für Buch-Karten & Zurück-Buttons
+      document.querySelectorAll('[data-open-book]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBook(btn.dataset.openBook);
+        });
+      });
+
+      backToBooksBtn.addEventListener('click', showBooksView);
+      brandHomeBtn.addEventListener('click', showBooksView);
+
+      // --- Light / Dark Mode (Standard: Dunkler Espresso-Modus) ---
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          html.classList.remove('dark');
+        } else {
+          html.classList.add('dark');
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(STORAGE_THEME);
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        applyTheme('dark');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = html.classList.toggle('dark');
+        try {
+          localStorage.setItem(STORAGE_THEME, isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      // --- Klicks im Kapitel-Grid (Abhaken oder Link öffnen) ---
+      kapitelGrid.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.read-toggle');
+        if (toggleBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const ch = Number(toggleBtn.dataset.check);
+          let readList = getReadChapters(currentBookId);
+          if (readList.includes(ch)) {
+            readList = readList.filter((num) => num !== ch);
+          } else {
+            readList.push(ch);
+          }
+          saveReadChapters(currentBookId, readList);
+          renderActiveBookProgress();
+          return;
+        }
+
+        const link = e.target.closest('a.kapitel-btn');
+        if (link) {
+          const ch = link.closest('.chapter-item').dataset.chapter;
+          saveLastRead(currentBookId, ch);
+
+          // Geöffnetes Kapitel zählt als gelesen, damit der Ladebalken mitläuft
+          const readList = getReadChapters(currentBookId);
+          if (!readList.includes(Number(ch))) {
+            readList.push(Number(ch));
+            saveReadChapters(currentBookId, readList);
+          }
+          renderActiveBookProgress();
+        }
+      });
+
+      // Fortschritt des aktuellen Buches zurücksetzen
+      resetBtn.addEventListener('click', () => {
+        saveReadChapters(currentBookId, []);
+        renderActiveBookProgress();
+      });
+
+      // --- Kapitel-Suche / Filter ---
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value
+          .trim()
+          .toLowerCase()
+          .replace('kap.', '')
+          .replace('kapitel', '')
+          .trim();
+
+        let visibleCount = 0;
+
+        kapitelGrid.querySelectorAll('.chapter-item').forEach((item) => {
+          const ch = item.dataset.chapter;
+          if (!query || ch.includes(query)) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptySearch.classList.remove('hidden');
+        } else {
+          emptySearch.classList.add('hidden');
+        }
+      });
+
+      // Nach "Zurück" im Browser oder Änderungen in einem anderen Tab neu zeichnen
+      function refresh() {
+        if (chaptersView.classList.contains('hidden')) {
+          renderAllBookCards();
+        } else {
+          renderActiveBookProgress();
+        }
+      }
+      window.addEventListener('pageshow', refresh);
+      window.addEventListener('storage', refresh);
+
+      // Initial alle Buch-Karten rendern
+      renderAllBookCards();
+    })();
+  </script>
+</body>
+</html>
