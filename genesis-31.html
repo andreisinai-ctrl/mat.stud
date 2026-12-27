@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!--
+    ANWEISUNGEN (nicht löschen, Details in REGELN.md):
+    Drei Ebenen je Block: history, greek (hebräische Wortanalyse), fathers.
+    Nur auch protestantisch geschätzte Kirchenväter. Keine Zitate in Anführungszeichen.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis 31 – Studienausgabe</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+/* ===== Gemeinsames Theme-Skript für alle Kapitel ===== */
+/* Einbinden direkt NACH dem Tailwind-CDN-Skript im <head>. Ersetzt den alten tailwind.config-Block. */
+
+(function () {
+    // 1) Theme sofort setzen (vor dem ersten Rendern, kein Aufblitzen)
+    try {
+        var t = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && prefersDark)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+
+    // 3) Umschalten
+    function isDark() {
+        return document.documentElement.classList.contains('dark');
+    }
+    function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        var btn = document.getElementById('theme-toggle-float');
+        if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    window.toggleTheme = function () {
+        var next = !isDark();
+        applyTheme(next);
+        try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch (e) {}
+    };
+
+    // 4) Systemeinstellung live verfolgen, solange keine manuelle Wahl gespeichert ist
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function (e) {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (err) {}
+            if (!stored) applyTheme(e.matches);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    // 5) Schwebenden Umschalt-Button einfügen
+    document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'theme-toggle-float';
+        btn.type = 'button';
+        btn.className = 'no-print';
+        btn.title = 'Hell/Dunkel umschalten';
+        btn.setAttribute('aria-label', 'Dunkelmodus umschalten');
+        btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+        btn.onclick = window.toggleTheme;
+        btn.innerHTML =
+            '<svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>' +
+            '<svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>';
+        document.body.appendChild(btn);
+    });
+})();
+
+    </script>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-12{margin-top:3rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scroll-mt-16{scroll-margin-top:4rem}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1\.5{row-gap:.375rem}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-parchment-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(var(--parchment-200)/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1))}.border-amber-700\/60{border-color:rgba(180,83,9,.6)}.border-amber-800{--tw-border-opacity:1;border-color:rgb(146 64 14/var(--tw-border-opacity,1))}.border-amber-800\/30{border-color:rgba(146,64,14,.3)}.border-burgundy-800\/70{border-color:rgb(var(--burgundy-800)/.7)}.border-emerald-700\/60{border-color:rgba(4,120,87,.6)}.border-emerald-800\/30{border-color:rgba(6,95,70,.3)}.border-gold-600\/40{border-color:rgb(var(--gold-600)/.4)}.border-parchment-200{--tw-border-opacity:1;border-color:rgb(var(--parchment-200)/var(--tw-border-opacity,1))}.border-parchment-300{--tw-border-opacity:1;border-color:rgb(var(--parchment-300)/var(--tw-border-opacity,1))}.border-parchment-300\/80{border-color:rgb(var(--parchment-300)/.8)}.border-red-900{--tw-border-opacity:1;border-color:rgb(127 29 29/var(--tw-border-opacity,1))}.border-red-900\/30{border-color:rgba(127,29,29,.3)}.border-sky-800{--tw-border-opacity:1;border-color:rgb(7 89 133/var(--tw-border-opacity,1))}.border-sky-800\/30{border-color:rgba(7,89,133,.3)}.border-sky-800\/60{border-color:rgba(7,89,133,.6)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-amber-800\/10{background-color:rgba(146,64,14,.1)}.bg-burgundy-800{--tw-bg-opacity:1;background-color:rgb(var(--burgundy-800)/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emerald-800\/10{background-color:rgba(6,95,70,.1)}.bg-parchment-100{--tw-bg-opacity:1;background-color:rgb(var(--parchment-100)/var(--tw-bg-opacity,1))}.bg-parchment-100\/80{background-color:rgb(var(--parchment-100)/.8)}.bg-parchment-100\/90{background-color:rgb(var(--parchment-100)/.9)}.bg-parchment-100\/95{background-color:rgb(var(--parchment-100)/.95)}.bg-parchment-200{--tw-bg-opacity:1;background-color:rgb(var(--parchment-200)/var(--tw-bg-opacity,1))}.bg-parchment-50{--tw-bg-opacity:1;background-color:rgb(var(--parchment-50)/var(--tw-bg-opacity,1))}.bg-red-900\/10{background-color:rgba(127,29,29,.1)}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133/var(--tw-bg-opacity,1))}.bg-sky-800\/10{background-color:rgba(7,89,133,.1)}.bg-sky-900\/10{background-color:rgba(12,74,110,.1)}.bg-stone-950\/60{background-color:rgba(12,10,9,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:.75rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Cormorant Garamond,Georgia,serif}.font-sans{font-family:Inter,system-ui,sans-serif}.font-serif{font-family:Crimson Pro,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15\.5px\]{font-size:15.5px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.not-italic{font-style:normal}.leading-\[1\.8\]{line-height:1.8}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-burgundy-800{--tw-text-opacity:1;color:rgb(var(--burgundy-800)/var(--tw-text-opacity,1))}.text-burgundy-900{--tw-text-opacity:1;color:rgb(var(--burgundy-900)/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-gold-700{--tw-text-opacity:1;color:rgb(var(--gold-700)/var(--tw-text-opacity,1))}.text-greek-800{--tw-text-opacity:1;color:rgb(var(--greek-800)/var(--tw-text-opacity,1))}.text-parchment-50{--tw-text-opacity:1;color:rgb(var(--parchment-50)/var(--tw-text-opacity,1))}.text-parchment-800{--tw-text-opacity:1;color:rgb(var(--parchment-800)/var(--tw-text-opacity,1))}.text-parchment-900{--tw-text-opacity:1;color:rgb(var(--parchment-900)/var(--tw-text-opacity,1))}.text-red-950{--tw-text-opacity:1;color:rgb(69 10 10/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.opacity-45{opacity:.45}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-amber-200\/60 ::-moz-selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60 ::selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60::-moz-selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60::selection{background-color:hsla(48,97%,77%,.6)}.hover\:bg-parchment-200:hover{--tw-bg-opacity:1;background-color:rgb(var(--parchment-200)/var(--tw-bg-opacity,1))}.hover\:bg-parchment-300:hover{--tw-bg-opacity:1;background-color:rgb(var(--parchment-300)/var(--tw-bg-opacity,1))}.hover\:text-burgundy-800:hover{--tw-text-opacity:1;color:rgb(var(--burgundy-800)/var(--tw-text-opacity,1))}.hover\:text-stone-900:hover{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.focus\:border-gold-600:focus{--tw-border-opacity:1;border-color:rgb(var(--gold-600)/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[21px\]{font-size:21px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style>
+        body {
+            background-color: #F7F3E8;
+            color: #262018;
+            background-image: radial-gradient(#DFD2B5 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .folio-page {
+            background-color: #FCFBF7;
+            box-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+        }
+
+        .greek-term {
+            border-bottom: 1.5px dotted #1E4E79;
+            color: #15395B;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .greek-term:hover {
+            background-color: #E2ECF5;
+            border-bottom-style: solid;
+        }
+
+        .father-link {
+            color: #7C2D12;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 1px dashed #7C2D12;
+            transition: color 0.15s ease;
+        }
+        .father-link:hover {
+            color: #B48327;
+            border-bottom-color: #B48327;
+        }
+
+        .verse-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #8F6519;
+            vertical-align: super;
+            margin-right: 2px;
+            user-select: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4C3A3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B48327;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .folio-page { box-shadow: none; }
+        }
+    </style>
+    <style>
+/* ===== Gemeinsamer Dark Mode für alle Kapitel ===== */
+/* Einbinden NACH dem <style>-Block der Seite, damit diese Regeln die alten Farbwerte überschreiben. */
+
+:root {
+    --parchment-50: 252 251 247;
+    --parchment-100: 247 243 232;
+    --parchment-200: 239 231 212;
+    --parchment-300: 223 210 181;
+    --parchment-800: 61 53 41;
+    --parchment-900: 38 32 24;
+    --burgundy-700: 124 45 18;
+    --burgundy-800: 101 34 20;
+    --burgundy-900: 74 22 13;
+    --gold-600: 180 131 39;
+    --gold-700: 143 101 25;
+    --greek-50: 240 245 249;
+    --greek-700: 30 78 121;
+    --greek-800: 21 57 91;
+
+    --body-bg: #F7F3E8;
+    --body-fg: #262018;
+    --body-dot: #DFD2B5;
+    --folio-bg: #FCFBF7;
+    --folio-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+    --greek-term-fg: #15395B;
+    --greek-term-border: #1E4E79;
+    --greek-term-hover: #E2ECF5;
+    --father-fg: #7C2D12;
+    --father-hover: #B48327;
+    --verse-num: #8F6519;
+    --scroll-track: #F7F3E8;
+    --scroll-thumb: #D4C3A3;
+    --scroll-thumb-hover: #B48327;
+}
+
+:root.dark {
+    color-scheme: dark;
+
+    --parchment-50: 28 24 19;
+    --parchment-100: 36 31 25;
+    --parchment-200: 46 40 32;
+    --parchment-300: 70 60 47;
+    --parchment-800: 217 207 184;
+    --parchment-900: 238 231 214;
+    --burgundy-700: 224 145 122;
+    --burgundy-800: 232 168 146;
+    --burgundy-900: 240 190 170;
+    --gold-600: 212 166 74;
+    --gold-700: 224 184 96;
+    --greek-50: 26 36 48;
+    --greek-700: 127 178 224;
+    --greek-800: 166 203 238;
+
+    --body-bg: #14110D;
+    --body-fg: #E8E0CF;
+    --body-dot: #2A241C;
+    --folio-bg: #1C1813;
+    --folio-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(212, 166, 74, 0.22);
+    --greek-term-fg: #A6CBEE;
+    --greek-term-border: #7FB2E0;
+    --greek-term-hover: #1F3045;
+    --father-fg: #E8A892;
+    --father-hover: #E0B860;
+    --verse-num: #D4A64A;
+    --scroll-track: #14110D;
+    --scroll-thumb: #4A4132;
+    --scroll-thumb-hover: #D4A64A;
+}
+
+/* Bestehende Klassen auf Variablen umstellen (überschreibt die festen Werte der Seite) */
+body {
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    background-image: radial-gradient(var(--body-dot) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.folio-page { background-color: var(--folio-bg); box-shadow: var(--folio-shadow); }
+.greek-term { border-bottom-color: var(--greek-term-border); color: var(--greek-term-fg); }
+.greek-term:hover { background-color: var(--greek-term-hover); }
+.father-link { color: var(--father-fg); border-bottom-color: var(--father-fg); }
+.father-link:hover { color: var(--father-hover); border-bottom-color: var(--father-hover); }
+.verse-num { color: var(--verse-num); }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* Overrides für feste Tailwind-Standardfarben */
+.dark ::selection { background: rgba(212, 166, 74, 0.35); color: #fff; }
+
+.dark .bg-burgundy-800 { background-color: #7C2D12; color: #fff; }
+.dark .hover\:bg-burgundy-900:hover { background-color: #933818; }
+
+.dark .text-stone-400 { color: #8F8575; }
+.dark .text-stone-500 { color: #A39A89; }
+.dark .text-stone-600 { color: #B8AF9D; }
+.dark .text-stone-700 { color: #CFC7B5; }
+.dark .text-stone-800 { color: #E3DCCB; }
+.dark .hover\:text-stone-900:hover { color: #FFFFFF; }
+
+.dark .text-sky-900 { color: #9CC6EE; }
+.dark .text-amber-900,
+.dark .text-amber-800 { color: #E6BF78; }
+.dark .text-red-950 { color: #F0B8A8; }
+.dark .border-sky-800\/30 { border-color: rgba(127, 178, 224, 0.4); }
+.dark .border-amber-800\/30 { border-color: rgba(224, 184, 96, 0.4); }
+.dark .border-red-900\/30 { border-color: rgba(232, 168, 146, 0.4); }
+.dark .border-amber-700\/60 { border-color: rgba(224, 184, 96, 0.6); }
+.dark .border-sky-800\/60 { border-color: rgba(127, 178, 224, 0.6); }
+
+.dark .bg-white { background-color: #1A1611; }
+.dark .hover\:bg-sky-50:hover { background-color: #1B2733; }
+.dark .hover\:bg-amber-50:hover { background-color: #2A2214; }
+.dark textarea::placeholder { color: #8F8575; }
+
+/* Schwebender Umschalt-Button (wird von theme.js eingefügt) */
+#theme-toggle-float {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: rgb(var(--parchment-50));
+    color: rgb(var(--gold-700));
+    border: 1px solid rgb(var(--parchment-300));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.2s ease;
+}
+#theme-toggle-float:hover { background-color: rgb(var(--parchment-200)); }
+#theme-toggle-float svg { width: 1.2rem; height: 1.2rem; }
+#theme-toggle-float .icon-sun { display: none; }
+.dark #theme-toggle-float .icon-sun { display: block; }
+.dark #theme-toggle-float .icon-moon { display: none; }
+
+@media print {
+    #theme-toggle-float { display: none !important; }
+    body { background: white; color: #262018; background-image: none; }
+    .folio-page { box-shadow: none; }
+}
+
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200/60">
+    <!-- Schmale Kopfleiste: Titel + Ebenen-Schalter -->
+    <header class="sticky top-0 z-30 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+            <h1 class="font-display text-lg sm:text-xl font-bold text-parchment-900 tracking-tight">
+                <span id="h-title"></span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-sans">
+                <button onclick="toggleFilter('history')" id="filter-history" class="filter-chip active px-2.5 py-1 rounded-full border border-amber-800/30 bg-amber-800/10 text-amber-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-amber-700"></span> Historisch
+                </button>
+                <button onclick="toggleFilter('greek')" id="filter-greek" class="filter-chip active px-2.5 py-1 rounded-full border border-sky-800/30 bg-sky-800/10 text-sky-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-sky-800"></span> Wortherkunft
+                </button>
+                <button onclick="toggleFilter('fathers')" id="filter-fathers" class="filter-chip active px-2.5 py-1 rounded-full border border-red-900/30 bg-red-900/10 text-red-950 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-burgundy-800"></span> Kirchenväter
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Haupt-Container (Buchseite / Folio) -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <nav aria-label="Obere Kapitel-Navigation" class="chapnav mb-6 pb-4 border-b border-parchment-300 flex items-center justify-between no-print"></nav>
+
+        <!-- Einführungskasten -->
+        <div class="folio-page rounded-xl p-5 sm:p-7 mb-8 border border-parchment-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-4">
+                <div>
+                    <span class="text-xs font-sans uppercase tracking-widest text-gold-700 font-semibold" id="h-label"></span>
+                    <h2 id="h-sub" class="font-display text-2xl sm:text-3xl font-bold text-parchment-900 mt-0.5"></h2>
+                </div>
+                <div class="text-xs font-sans text-stone-600 bg-parchment-100 px-3.5 py-2 rounded-lg border border-parchment-300">
+                    <strong class="text-parchment-900">Tipp:</strong> Klicke auf <span class="greek-term">hebräische Begriffe</span> und <span class="father-link">Kirchenväter</span> für Details.
+                </div>
+            </div>
+            <p id="h-intro" class="font-serif text-base sm:text-lg text-stone-700 leading-relaxed"></p>
+        </div>
+
+
+        <!-- Dynamisch gerenderte Bibelabschnitte -->
+        <div id="study-container" class="space-y-10">
+            <!-- Inhalte werden über JavaScript aufgebaut -->
+        </div>
+
+        <nav aria-label="Kapitel-Navigation" class="chapnav mt-12 pt-6 border-t border-parchment-300 flex items-center justify-between no-print"></nav>
+
+    </main>
+
+    <!-- Fußzeile -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-12 border-t border-parchment-300 text-center text-xs font-sans text-stone-600">
+        <p class="font-serif italic text-sm text-parchment-800 mb-1">
+            <span id="h-motto"></span>
+        </p>
+        <p>Interaktive Studienbibel · historische Einordnung, hebräische Wortanalyse und Kirchenväter · Bibeltext: Elberfelder 1905 (gemeinfrei).</p>
+    </footer>
+
+    <!-- Modal / Detail-Karte -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-parchment-50 border border-parchment-300 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden transform transition-all">
+            <div id="modal-header" class="px-6 py-4 bg-parchment-100 border-b border-parchment-300 flex items-center justify-between">
+                <span id="modal-badge" class="text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded"></span>
+                <button onclick="closeModal()" class="text-stone-500 hover:text-stone-900 p-1 rounded-lg hover:bg-parchment-200 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 font-serif text-parchment-900 space-y-4 max-h-[75vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        const D = /*DATA*/{"n": 31, "label": "Jakobs Rückkehr", "title": "Flucht vor Laban und Bund in Gilead", "intro": "Nach zwanzig Jahren ruft Gott Jakob heim. Heimlich bricht er auf, Laban jagt ihm nach, und am Ende steht ein Grenzbund mit Gott als Zeugen.", "motto": "„Kehre zurück in das Land deiner Väter und zu deiner Verwandtschaft, und ich will mit dir sein.“ (1. Mose 31,3)", "focus": {"c": "Gottes Schutz und die Ohnmacht der Hausgötter", "a": "Laban findet bei Jakob nichts", "hi": "Der Engel, der Gott heißt", "cy": "Christus als Engel und Gott", "h": "Die beiden Namen des Steinhaufens", "u": "Namen und Zeichen beim Bund"}, "lex": {"schuw": {"he": "שׁוּב", "tr": "schuv", "lit": "umkehren, zurückkehren", "mean": "Räumliche Rückkehr; in den Propheten auch innere Umkehr.", "theo": "Gott selbst ruft Jakob zurück ins Land der Verheißung."}, "malakh": {"he": "מַלְאָךְ", "tr": "mal’ach", "lit": "Bote, Engel", "mean": "Gesandter eines Menschen oder Gottes.", "theo": "Der Engel spricht hier in der Ich-Form Gottes: „Ich bin der Gott von Bethel.“"}, "terafim": {"he": "תְּרָפִים", "tr": "terafim", "lit": "Hausgötter", "mean": "Figuren für häuslichen Kult; Herkunft des Wortes ungeklärt.", "theo": "Götter, die man stehlen und unter einem Sattel verstecken kann, können nicht helfen."}, "ganaw": {"he": "גָּנַב", "tr": "ganav", "lit": "stehlen", "mean": "Mit „Herz“ verbunden bedeutet es täuschen: „das Herz stehlen“.", "theo": "Das Leitwort zeigt, dass in diesem Haus alle einander etwas verbergen."}, "pachad": {"he": "פַּחַד", "tr": "pachad", "lit": "Furcht, Schrecken", "mean": "„Die Furcht Isaaks“ ist ein seltener Gottesname: der, den Isaak verehrt.", "theo": "Ehrfurcht vor Gott bindet stärker als Verträge."}, "gal": {"he": "גַּלְעֵד", "tr": "gal‘ed", "lit": "Steinhaufe des Zeugnisses", "mean": "Zusammengesetzt aus gal, „Haufe“, und ‘ed, „Zeuge“; klingt an Gilead an.", "theo": "Sichtbare Zeichen erinnern an Verpflichtungen vor Gott."}, "mizpa": {"he": "מִצְפָּה", "tr": "mitspa", "lit": "Warte, Wachtort", "mean": "Von tsafa, „Ausschau halten, wachen“.", "theo": "Wo Menschen einander nicht sehen, sieht Gott beide."}}, "sections": [{"title": "Gottes Ruf zur Heimkehr", "intro": "Die Stimmung kippt, und Gott weist den Weg zurück.", "range": "Gen 31,1–16", "blocks": [{"verses": "1–5", "text": [[1, "Und er hörte die Worte der Söhne Labans, welche sprachen: Jakob hat alles genommen, was unserem Vater gehörte; und von dem, was unserem Vater gehörte, hat er sich all diesen Reichtum verschafft."], [2, "Und Jakob sah das Angesicht Labans, und siehe, es war nicht gegen ihn wie früher."], [3, "Und Jehova sprach zu Jakob: Kehre zurück in das Land deiner Väter und zu deiner Verwandtschaft, und ich will mit dir sein."], [4, "Da sandte Jakob hin und ließ Rahel und Lea aufs Feld rufen zu seiner Herde."], [5, "Und er sprach zu ihnen: Ich sehe das Angesicht eures Vaters, daß es nicht gegen mich ist wie früher; aber der Gott meines Vaters ist mit mir gewesen."]], "history": "Labans Söhne treten erstmals auf und fürchten um ihr Erbe. Jakob ist rechtlich in einer schwachen Lage: Seine Frauen, Kinder und Herden stammen alle aus Labans Haus. Deshalb berät er sich auf dem Feld, fern von fremden Ohren. Dass er die Zustimmung seiner Frauen sucht, ist bemerkenswert, denn sie müssen ihre Sippe endgültig verlassen. Sechs Jahre Arbeit um Vieh sind inzwischen vergangen, zwanzig Jahre insgesamt, wie Vers 41 zeigt.", "greek": "„<span class=\"greek-term\" onclick=\"openGreek('schuw')\">Kehre zurück<\/span>“ ist das Stichwort des ganzen Abschnitts. Es nimmt die Zusage aus Gen 28,15 auf, wo Gott versprach, Jakob zurückzubringen. „Ich will mit dir sein“ wiederholt ebenfalls Bethel. Labans „Angesicht“ ist nicht wie früher, wörtlich nicht wie gestern und vorgestern. Dem veränderten Gesicht des Menschen stellt Jakob den Gott seines Vaters gegenüber, der verlässlich mit ihm war. Der Kontrast trägt den Beginn seiner Rede.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> beobachtet, dass Gott gerade dann spricht, als der Neid der Menschen wächst. Jakob soll nicht aus Angst handeln, sondern auf Gottes Wort hin. Die Zusage, mit ihm zu sein, genügt gegen die Feindschaft eines ganzen Hauses. Der Prediger würdigt auch, dass Jakob mit seinen Frauen spricht und sie überzeugt, statt nur zu befehlen. Eintracht im Haus hilft, einen schweren Weg anzutreten."}, {"verses": "6–10", "text": [[6, "Ihr selbst wisset ja, daß ich mit all meiner Kraft eurem Vater gedient habe."], [7, "Und euer Vater hat mich betrogen und hat meinen Lohn zehnmal verändert; aber Gott hat ihm nicht gestattet, mir Übles zu tun."], [8, "Wenn er so sprach: Die gesprenkelten sollen dein Lohn sein, dann gebaren alle Herden gesprenkelte; und wenn er so sprach: Die gestreiften sollen dein Lohn sein, dann gebaren alle Herden gestreifte."], [9, "Und Gott hat das Vieh eures Vaters genommen und mir gegeben."], [10, "Und es geschah zur Brunstzeit der Herde, da hob ich meine Augen auf und sah im Traume: und siehe, die Böcke, welche die Herde besprangen, waren gestreift, gesprenkelt und getüpfelt."]], "history": "Jakob legt Rechenschaft über seinen Dienst ab. „Zehnmal“ kann eine runde Zahl für „immer wieder“ sein. Lohnverträge für Hirten wurden im alten Mesopotamien gewöhnlich jährlich geregelt; nachträgliche Änderungen trafen den Hirten hart, weil er vom Zuwachs der Herde lebte. Von den geschälten Stäben aus Kapitel 30 schweigt Jakob gegenüber seinen Frauen. Er stellt den Erfolg allein als Gottes Eingreifen dar und erzählt von einem Traum zur Brunstzeit.", "greek": "„Betrogen“ ist hier ein anderes Verb als in Gen 29,25 und bedeutet mit jemandem Spott treiben, ihn zum Narren halten. „Gott hat das Vieh genommen“ gebraucht ein starkes Wort, das auch „entreißen, retten“ heißt; dasselbe Verb steht später in 32,11 für Jakobs Bitte um Rettung. Das <span class=\"greek-term\" onclick=\"openGreek('schuw')\">Zurückkehren<\/span> wird vorbereitet, indem die Vergangenheit neu gedeutet wird. Gestreift, gesprenkelt und getüpfelt bilden eine klangvolle Dreierreihe.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> findet hier bestätigt, dass die ungewöhnliche Vermehrung der Herde von Gott kam. Wie Laban den Lohn auch wechselte, die Tiere wurden jeweils so geboren, wie es Jakob zugutekam. Der Prediger hält das für ein Beispiel göttlicher Gerechtigkeit, die den Unterdrückten schützt. Laban konnte planen und Verträge ändern, aber keinen Schaden stiften, den Gott nicht zuließ. Das soll Benachteiligte trösten und Mächtige warnen."}, {"verses": "11–16", "text": [[11, "Und der Engel Gottes sprach im Traume zu mir: Jakob! Und ich sprach: Hier bin ich!"], [12, "Und er sprach: Hebe doch deine Augen auf und sieh: alle Böcke, welche die Herde bespringen, sind gestreift, gesprenkelt und getüpfelt; denn ich habe alles gesehen, was Laban dir tut."], [13, "Ich bin der Gott von Bethel, wo du ein Denkmal gesalbt, wo du mir ein Gelübde getan hast. Nun mache dich auf, ziehe aus diesem Lande und kehre zurück in das Land deiner Verwandtschaft."], [14, "Und Rahel und Lea antworteten und sprachen zu ihm: Haben wir noch ein Teil und ein Erbe im Hause unseres Vaters?"], [15, "Sind wir nicht als Fremde von ihm geachtet worden? Denn er hat uns verkauft und hat auch unser Geld völlig verzehrt."], [16, "Denn aller Reichtum, den Gott unserem Vater entrissen hat, uns gehört er und unseren Kindern. So tue nun alles, was Gott zu dir geredet hat."]], "history": "Rahel und Lea sind sich zum ersten Mal einig. Sie beklagen, der Vater habe sie „verkauft“ und ihr Geld verzehrt. Dahinter steht vermutlich, dass ein Teil der Brautgabe üblicherweise der Frau als Sicherheit zugutekam. Laban hatte den Gegenwert von vierzehn Jahren Arbeit behalten. Als „Fremde“ gelten sie, weil sie kein Erbteil erwarten dürfen. Damit lösen sie sich rechtlich und gefühlsmäßig vom Vaterhaus und stimmen dem Aufbruch zu.", "greek": "Der <span class=\"greek-term\" onclick=\"openGreek('malakh')\">Engel<\/span> Gottes sagt von sich: „Ich bin der Gott von Bethel.“ Der Bote spricht so, dass Gott selbst gegenwärtig ist, wie schon in Gen 16 und 22. „Ich habe alles gesehen“ erinnert an Lea, deren Elend Gott sah. Das „Denkmal“, hebräisch matseva, und das Gelübde verweisen auf Gen 28,18–22. Mit „entrissen“ gebrauchen auch die Frauen das Verb aus Vers 9.", "fathers": "<span class=\"father-link\" onclick=\"openFather('hi')\">Hilarius<\/span> nutzt in De Trinitate solche Stellen, um die Gottheit des Sohnes zu zeigen: Derselbe, der als Engel Gottes erscheint, nennt sich Gott. Als Gesandter ist er vom Vater unterschieden, und doch ist er wahrer Gott. Ähnlich ordnet <span class=\"father-link\" onclick=\"openFather('cy')\">Cyprian<\/span> in den Testimonien (Buch 2) die Stelle unter den Belegen dafür ein, dass Christus Engel und Gott genannt wird. Der Text selbst lässt diese Frage noch offen."}]}, {"title": "Flucht und Verfolgung", "intro": "Jakob entkommt heimlich, Rahel stiehlt die Hausgötter.", "range": "Gen 31,17–25", "blocks": [{"verses": "17–21", "text": [[17, "Da machte Jakob sich auf und hob seine Kinder und seine Weiber auf die Kamele,"], [18, "und führte weg all sein Vieh und all seine Habe, die er erworben, das Vieh seines Eigentums, das er erworben hatte in Paddan-Aram, um zu seinem Vater Isaak zu kommen in das Land Kanaan."], [19, "Und Laban war gegangen, um seine Schafe zu scheren; und Rahel stahl die Teraphim, die ihr Vater hatte."], [20, "Und Jakob hinterging Laban, den Aramäer, indem er ihm nicht kundtat, daß er fliehe."], [21, "Und er floh, er und alles, was er hatte; und er machte sich auf und setzte über den Strom und richtete sein Angesicht nach dem Gebirge Gilead."]], "history": "Die Schafschur war ein mehrtägiges Fest weitab vom Haus und bot eine günstige Gelegenheit. Der „Strom“ ist der Euphrat, Gilead liegt östlich des Jordan. Warum Rahel die Hausgötter nimmt, sagt der Text nicht. Eine ältere Forschungsthese verband ihren Besitz nach Nuzi-Texten mit Erbansprüchen; sie ist heute umstritten. Denkbar sind auch Schutz auf der Reise, religiöse Bindung oder schlicht Vergeltung am Vater.", "greek": "Rahel <span class=\"greek-term\" onclick=\"openGreek('ganaw')\">stahl<\/span> die <span class=\"greek-term\" onclick=\"openGreek('terafim')\">Teraphim<\/span>, und Jakob „hinterging“ Laban; wörtlich „stahl er das Herz Labans“. Der Erzähler stellt beide Diebstähle nebeneinander. Das Herz ist im Hebräischen Sitz des Verstandes, daher heißt „das Herz stehlen“, jemanden ahnungslos zu lassen. Laban heißt jetzt betont „der Aramäer“: Die Verwandten sind einander inzwischen Fremde geworden. „Er richtete sein Angesicht“ drückt dabei einen festen Entschluss aus.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> fragt, wie Rahel nach so vielen Jahren mit Jakob noch an den Göttern ihres Vaters hängen konnte. Er erklärt es mit alter Gewohnheit, die sich nur langsam lösen lässt, und entschuldigt sie nicht. <span class=\"father-link\" onclick=\"openFather('a')\">Ambrosius<\/span> sieht in De fuga saeculi in Jakobs Flucht ein Vorbild dafür, sich dem Bösen durch Weggehen zu entziehen. Beim Verbergen der Götzen urteilt er milder und deutet es sinnbildlich."}, {"verses": "22–25", "text": [[22, "Und am dritten Tage wurde dem Laban berichtet, daß Jakob geflohen wäre."], [23, "Und er nahm seine Brüder mit sich und jagte ihm sieben Tagereisen nach und ereilte ihn auf dem Gebirge Gilead."], [24, "Und Gott kam zu Laban, dem Aramäer, in einem Traume der Nacht und sprach zu ihm: Hüte dich, daß du mit Jakob weder Gutes noch Böses redest!"], [25, "Und Laban erreichte Jakob, und Jakob hatte sein Zelt auf dem Gebirge aufgeschlagen; und Laban schlug es auf mit seinen Brüdern auf dem Gebirge Gilead."]], "history": "Drei Tage Vorsprung entsprachen dem Abstand zwischen den Herden (30,36). Die Strecke von Haran nach Gilead beträgt rund 500 bis 600 Kilometer. In sieben Tagen ist sie mit Herden kaum zu schaffen; die Zahl gilt daher oft als runde Angabe, und die genaue Berechnung bleibt offen. Laban kommt mit seinen „Brüdern“, also mit wehrhaften Männern der Sippe. Beide Lager stehen einander nun auf dem Bergland gegenüber.", "greek": "„Gott kam zu Laban im Traum“ gleicht der Warnung an Abimelech in Gen 20,3. „Weder Gutes noch Böses“ fasst zwei Gegensätze zu einem Ganzen zusammen: Laban soll Jakob in keiner Weise unter Druck setzen, weder mit Versprechen noch mit Drohungen. Der <span class=\"greek-term\" onclick=\"openGreek('malakh')\">Engel<\/span> hatte Jakob geleitet, nun setzt Gott dem Verfolger Grenzen. „Hüte dich“ ist im Hebräischen dasselbe Verb, das auch „bewahren“ bedeutet, wie in Bethel zugesagt.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> bewundert, wie Gott für seinen Diener eintritt, ohne dass dieser etwas davon weiß. Laban war voller Zorn unterwegs, und ein einziges Wort im Traum hielt ihn zurück. Der Prediger fragt, warum Laban nicht einmal Gutes reden sollte, und antwortet: damit Jakob nicht zur Rückkehr überredet würde. Gottes Schutz greift also weiter, als der Bedrohte ahnt, und lenkt auch das Herz eines Gegners."}]}, {"title": "Der Streit", "intro": "Laban klagt an, Jakob wehrt sich und legt zwanzig Jahre offen.", "range": "Gen 31,26–42", "blocks": [{"verses": "26–30", "text": [[26, "Und Laban sprach zu Jakob: Was hast du getan, daß du mich hintergangen und meine Töchter wie Kriegsgefangene weggeführt hast?"], [27, "Warum bist du heimlich geflohen und hast mich hintergangen und hast es mir nicht kundgetan ich hätte dich ja begleitet mit Freude und mit Gesängen, mit Tamburin und mit Laute-"], [28, "und hast mir nicht zugelassen, meine Söhne und meine Töchter zu küssen? Nun, du hast töricht gehandelt."], [29, "Es wäre in der Macht meiner Hand, euch Übles zu tun; aber der Gott eures Vaters hat gestern Nacht zu mir geredet und gesagt: Hüte dich, mit Jakob weder Gutes noch Böses zu reden!"], [30, "Und nun, da du einmal weggegangen bist, weil du dich so sehr nach dem Hause deines Vaters sehntest, warum hast du meine Götter gestohlen?"]], "history": "Laban stellt sich als verletzter Vater dar, der ein festliches Geleit ausgerichtet hätte. Musik mit Handtrommel und Leier gehörte tatsächlich zu Abschied und Fest. Der Vorwurf, die Töchter wie Kriegsgefangene weggeführt zu haben, zielt auf Jakobs Ehre. Tatsächlich hatte Laban seine Macht deutlich genannt: Er könnte Übles tun. Schwer wiegt die letzte Klage, denn der Diebstahl von Kultgegenständen galt in altorientalischen Rechten als besonders ernstes Vergehen.", "greek": "Laban benutzt dreimal Wörter der Wurzel <span class=\"greek-term\" onclick=\"openGreek('ganaw')\">stehlen<\/span>: Du hast mein Herz gestohlen, du hast mich bestohlen, du hast meine Götter gestohlen. Das deutsche „hintergangen“ verdeckt diese Steigerung. „Der Gott eures Vaters“ bleibt für ihn ein fremder Gott, während er die <span class=\"greek-term\" onclick=\"openGreek('terafim')\">Teraphim<\/span> „meine Götter“ nennt. „Du hast töricht gehandelt“ verwendet ein Verb, das in Samuels Tadel an Saul (1. Sam 13,13) wiederkehrt.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> greift Labans Frage nach seinen gestohlenen Göttern mit Spott auf: Was sind das für Götter, die sich nicht einmal gegen einen Dieb schützen können? Wie sollen sie dann ihrem Verehrer helfen? Laban hatte eben noch erlebt, dass der Gott Jakobs ihm Einhalt gebot, und hängt trotzdem an machtlosen Bildern. Für die Hörer ist das eine Warnung, Erkenntnis nicht folgenlos zu lassen."}, {"verses": "31–36", "text": [[31, "Da antwortete Jakob und sprach zu Laban: Weil ich mich fürchtete; denn ich sagte mir, du möchtest mir etwa deine Töchter entreißen."], [32, "Bei wem du deine Götter findest, der soll nicht leben. Erforsche vor unseren Brüdern, was bei mir ist, und nimm es dir. Jakob aber wußte nicht, daß Rahel sie gestohlen hatte."], [33, "Und Laban ging in das Zelt Jakobs und in das Zelt Leas und in das Zelt der beiden Mägde und fand nichts; und er ging aus dem Zelte Leas und kam in das Zelt Rahels."], [34, "Rahel aber hatte die Teraphim genommen und sie in den Kamelsattel gelegt und sich darauf gesetzt. Und Laban durchtastete das ganze Zelt und fand nichts."], [35, "Und sie sprach zu ihrem Vater: Mein Herr möge nicht zürnen, daß ich nicht vor dir aufstehen kann; denn es ergeht mir nach der Weiber Weise. Und er durchsuchte alles und fand die Teraphim nicht."], [36, "Da entbrannte Jakob und haderte mit Laban. Und Jakob antwortete und sprach zu Laban: Was ist mein Vergehen, was meine Sünde, daß du mir hitzig nachgesetzt bist?"]], "history": "Jakobs Schwur, der Dieb solle nicht leben, erhöht die Spannung, weil er ahnungslos seine Lieblingsfrau bedroht. Zelte der Frauen waren eigene Bereiche; Laban durchsucht sie nacheinander. Der Kamelsattel war wohl ein korbartiges Gestell, das sich als Sitz eignete. Rahels Hinweis auf ihre Regel macht jede weitere Suche unmöglich, denn die Berührung galt als verunreinigend, wie später 3. Mose 15 für Israel ausführlich regelt. Ihre Ausrede bleibt ungeprüft.", "greek": "Laban „durchtastete“ das Zelt. Dasselbe Verb steht in Gen 27,12.22, als Isaak den verkleideten Jakob betastet. Wieder tastet ein Vater, wieder wird er von seinem Kind getäuscht. Der Erzähler verbindet die Szenen durch dieses eine Wort. Dass die <span class=\"greek-term\" onclick=\"openGreek('terafim')\">Teraphim<\/span> unter einer Frau liegen, die sich für unrein erklärt, ist beißender Spott über Götzen. „Nicht finden“ wird mehrfach wiederholt und schließt die Szene wie ein Kehrreim.", "fathers": "<span class=\"father-link\" onclick=\"openFather('a')\">Ambrosius<\/span> deutet in De Jacob et vita beata (Buch 2), dass Laban bei Jakob nichts fand, was ihm gehörte. Glücklich ist nach ihm der Mensch, bei dem der Feind nichts Eigenes entdeckt, keine Spur von Laster oder Götzendienst. Er denkt dabei an Christus, bei dem der Fürst der Welt nichts hat (Joh 14,30). Rahels Täuschung ist damit nicht gelobt; die Auslegung ist sittlich und bildlich gemeint."}, {"verses": "37–42", "text": [[37, "Da du all mein Gerät durchtastet hast, was hast du gefunden von allem Gerät deines Hauses? Lege es hierher vor meine Brüder und deine Brüder, und sie mögen zwischen uns beiden entscheiden!"], [38, "Zwanzig Jahre bin ich nun bei dir gewesen; deine Mutterschafe und deine Ziegen haben nicht fehlgeboren, und die Widder deiner Herde habe ich nicht gegessen."], [39, "Das Zerrissene habe ich nicht zu dir gebracht, ich habe es büßen müssen; von meiner Hand hast du es gefordert, mochte es gestohlen sein bei Tage oder gestohlen bei Nacht."], [40, "Es war mit mir also: des Tages verzehrte mich die Hitze und der Frost des Nachts, und mein Schlaf floh von meinen Augen."], [41, "Zwanzig Jahre bin ich nun in deinem Hause gewesen; ich habe dir vierzehn Jahre gedient um deine beiden Töchter und sechs Jahre um deine Herde, und du hast meinen Lohn zehnmal verändert."], [42, "Wenn nicht der Gott meines Vaters, der Gott Abrahams, und die Furcht Isaaks, für mich gewesen wäre, gewiß, du würdest mich jetzt leer entlassen haben. Gott hat mein Elend und die Arbeit meiner Hände angesehen und hat gestern Nacht entschieden."]], "history": "Jakobs Rede liest sich wie eine Verteidigung vor Gericht, mit beiden Sippen als Richtern. Hirtenrecht aus Mesopotamien, etwa im Kodex Hammurabi, entlastete den Hirten bei Schäden durch Löwen, wenn er sie nachweisen konnte; auch 2. Mose 22,12 kennt das vorgelegte Zerrissene. Jakob trug selbst solche Verluste, mehr als üblich war. Glühende Tage und kalte Nächte beschreiben das Klima der Steppe treffend. Zwanzig Jahre werden zweimal genannt.", "greek": "Der Ausdruck „die <span class=\"greek-term\" onclick=\"openGreek('pachad')\">Furcht<\/span> Isaaks“ ist einzigartig in der Bibel. Meist versteht man ihn als den Gott, vor dem Isaak Ehrfurcht hatte. Vorgeschlagen wurde auch „der Verwandte Isaaks“, was sprachlich aber unsicher bleibt. „Leer entlassen“ erinnert an die Vorschrift, einen freigelassenen Knecht nicht leer ziehen zu lassen (5. Mose 15,13). „Elend“ und „Arbeit der Hände“ klingen bereits nach Israels späterer Not in Ägypten.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> stellt Jakob als Vorbild eines treuen Hirten vor. Er sorgte Tag und Nacht für anvertraute Tiere, ohne Dank zu erhalten. Wie viel mehr, folgert der Prediger, müssen jene wachen, denen Menschen anvertraut sind. Damit richtet er das Wort an Vorsteher der Gemeinde, sich selbst eingeschlossen. Zugleich lobt er, dass Jakob erst nach langem Schweigen und mit nachprüfbaren Gründen gesprochen hat."}]}, {"title": "Der Bund auf dem Gebirge", "intro": "Steine, Mahl und Eid ordnen das Verhältnis neu.", "range": "Gen 31,43–55", "blocks": [{"verses": "43–46", "text": [[43, "Und Laban antwortete und sprach zu Jakob: Die Töchter sind meine Töchter, und die Söhne sind meine Söhne, und die Herde ist meine Herde, und alles, was du siehest, ist mein; aber meinen Töchtern, was könnte ich ihnen heute tun, oder ihren Söhnen, die sie geboren haben?"], [44, "Und nun komm, laß uns einen Bund machen, ich und du, und er sei zum Zeugnis zwischen mir und dir!"], [45, "Und Jakob nahm einen Stein und richtete ihn auf als Denkmal."], [46, "Und Jakob sprach zu seinen Brüdern: Sammelt Steine! Und sie nahmen Steine und errichteten einen Haufen und aßen daselbst auf dem Haufen."]], "history": "Laban behauptet weiterhin, alles gehöre ihm, macht aber den ersten Schritt zu einer Vereinbarung. Verträge zwischen Sippen wurden im alten Orient durch Eid, Zeichen und gemeinsames Mahl bekräftigt. Ein aufgerichteter Stein und ein Steinhaufen dienten als dauerhafte, weithin sichtbare Marken. Schriftliche Urkunden waren unter wandernden Hirten kaum üblich. Das Essen auf oder bei dem Haufen zeigt, dass der Streit beigelegt ist und Frieden gelten soll.", "greek": "„Einen Bund machen“ heißt hebräisch „einen Bund schneiden“, wohl nach dem Zerteilen von Opfertieren wie in Gen 15. Jakob richtet eine matseva auf, einen Gedenkstein wie in Bethel. Das Wort <span class=\"greek-term\" onclick=\"openGreek('gal')\">Haufen<\/span> bereitet den Ortsnamen vor. Labans vierfaches „mein“ in Vers 43 klingt trotzig und zugleich hilflos. „Was könnte ich ihnen heute tun?“ gesteht ein, dass seine Macht über die Töchter zu Ende ist.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> sieht in Labans Sinneswandel die Frucht der göttlichen Warnung. Der Mann, der bewaffnet nachjagte, bittet nun um ein friedliches Abkommen. Nicht Jakobs Stärke hat das bewirkt, sondern Gott, der das Herz des Gegners gezähmt hat. Der Prediger freut sich auch an Jakobs Bereitschaft, sofort einzuwilligen und gemeinsam zu essen. Wer Unrecht erlitten hat und dennoch Frieden schließt, handelt nach seinem Urteil wahrhaft groß."}, {"verses": "47–50", "text": [[47, "Und Laban nannte ihn Jegar Sahadutha, und Jakob nannte ihn Galed."], [48, "Und Laban sprach: Dieser Haufe sei heute ein Zeuge zwischen mir und dir! Darum gab man ihm den Namen Galed,"], [49, "und Mizpa, weil er sprach: Jehova sei Wächter zwischen mir und dir, wenn wir einer vor dem anderen verborgen sein werden!"], [50, "Wenn du meine Töchter bedrücken, und wenn du noch Weibern nehmen solltest zu meinen Töchtern... kein Mensch ist bei uns; siehe, Gott ist Zeuge zwischen mir und dir."]], "history": "Gilead lag später an der Grenze zwischen Israel und den Aramäern von Damaskus. Die Erzählung erklärt also auch, wie diese Grenze einst friedlich festgelegt wurde. Mehrere Orte in Israel hießen Mizpa; der hier gemeinte lag im Ostjordanland und ist nicht sicher bestimmt. Schutzklauseln für Töchter, die keine weitere Ehefrau neben sich dulden müssen, kommen in altorientalischen Eheverträgen vor. Laban sichert damit nachträglich die Rechte beider Frauen.", "greek": "Jegar Sahadutha ist Aramäisch und bedeutet dasselbe wie <span class=\"greek-term\" onclick=\"openGreek('gal')\">Galed<\/span>: Haufe des Zeugnisses. Es gehört zu den ältesten aramäischen Wörtern der Bibel und macht hörbar, dass zwei Völker auseinandergehen. <span class=\"greek-term\" onclick=\"openGreek('mizpa')\">Mizpa<\/span> kommt von „Ausschau halten“; im Deutschen gibt „Wächter“ den Klang wieder. Der heute oft als Freundschaftsgruß gebrauchte Vers 49 ist ursprünglich eine Mahnung unter Misstrauischen: Gott beobachtet dich, wenn ich es nicht kann.", "fathers": "<span class=\"father-link\" onclick=\"openFather('h')\">Hieronymus<\/span> erläutert in den Hebräischen Fragen die beiden Namen. Der Haufe heiße hebräisch gal, das Zeugnis ed, und Laban habe dasselbe in syrischer, also aramäischer Sprache ausgedrückt. Laban habe die alte Sprache seiner Vorfahren gegen die des Landes eingetauscht, in dem er lebte. <span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> beschäftigt sich in den Fragen zum Heptateuch ebenfalls mit den Zeichen dieses Bundes; ihr Zweck war Erinnerung, nicht Verehrung der Steine."}, {"verses": "51–55", "text": [[51, "Und Laban sprach zu Jakob: Siehe, dieser Haufe, und siehe, das Denkmal, das ich errichtet habe zwischen mir und dir:"], [52, "dieser Haufe sei Zeuge und das Denkmal ein Zeugnis, daß weder ich über diesen Haufen zu dir hinausgehe, noch daß du über diesen Haufen und dieses Denkmal zu mir hinausgehest zum Bösen."], [53, "Der Gott Abrahams und der Gott Nahors richte zwischen uns, der Gott ihres Vaters! Da schwur Jakob bei der Furcht seines Vaters Isaak."], [54, "Und Jakob opferte ein Schlachtopfer auf dem Gebirge und lud seine Brüder ein, zu essen; und sie aßen und übernachteten auf dem Gebirge."], [55, "Und Laban stand des Morgens früh auf und küßte seine Söhne und seine Töchter und segnete sie; und Laban zog hin und kehrte zurück an seinen Ort."]], "history": "Das Abkommen begrenzt beide Seiten: Keiner darf den Steinhaufen in böser Absicht überschreiten. Solche Nichtangriffsklauseln finden sich auch in Staatsverträgen des zweiten Jahrtausends. Üblicherweise rief jede Partei ihre eigenen Götter als Richter an. Auch hier nennt Laban den Gott Abrahams und den Gott Nahors nebeneinander. Das Opfermahl schließt die Feier ab. Am Morgen kehrt Laban heim, und mit ihm verschwindet die Sippe Nahors aus der Erzählung.", "greek": "Das Verb „richte“ steht im Hebräischen im Plural. Laban denkt vermutlich an zwei Götter, während Jakob diese Formel vermeidet und allein bei der <span class=\"greek-term\" onclick=\"openGreek('pachad')\">Furcht<\/span> seines Vaters Isaak schwört. Damit grenzt er seinen Glauben leise, aber deutlich ab. Das Kapitel endet mit Labans <span class=\"greek-term\" onclick=\"openGreek('schuw')\">Rückkehr<\/span> an „seinen Ort“; nun gehen beide heim, jeder in eine andere Richtung. Kuss und Segen lassen den Abschied versöhnlicher klingen als erwartet.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> achtet auf den versöhnlichen Schluss: Der Verfolger wird zum Segnenden. Er ruft seine Hörer dazu auf, Gott um solche Wendungen zu bitten und selbst nichts zu tun, was den Streit nährt. <span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> erinnert in anderem Zusammenhang daran, dass ein Eid auch bindet, wenn der Partner bei falschen Göttern schwört (Brief an Publicola). Jakobs eigener Schwur blieb dagegen beim wahren Gott."}]}], "fathers": {"hi": {"name": "Hilarius von Poitiers", "dates": "ca. 315–367", "role": "Bischof von Poitiers", "classificationNote": "Als Verteidiger der Dreieinigkeit auch evangelisch geschätzt.", "bio": "Sein Hauptwerk handelt von der Dreieinigkeit."}, "cy": {"name": "Cyprian von Karthago", "dates": "ca. 200–258", "role": "Bischof von Karthago", "classificationNote": "Von den Reformatoren häufig angeführt.", "bio": "Er schrieb Briefe und Abhandlungen, etwa über die Einheit der Kirche."}}}/*END*/;
+        const FATHERS = {
+          c:{name:'Johannes Chrysostomus',dates:'ca. 349–407',role:'Prediger in Antiochia, Bischof von Konstantinopel',classificationNote:'Von den Reformatoren, besonders Calvin, als Ausleger geschätzt.',bio:'Seine Homilien zur Genesis legen den Text fortlaufend und nah am Wortsinn aus, mit starkem Blick auf die Lebenspraxis.'},
+          a:{name:'Ambrosius von Mailand',dates:'ca. 339–397',role:'Bischof von Mailand',classificationNote:'Von Luther und Calvin als Lehrer der Kirche angeführt.',bio:'Er predigte über das Sechstagewerk (Hexaemeron), das Paradies, Kain und Abel und mehrere Erzväter, oft mit moralischer und allegorischer Deutung.'},
+          u:{name:'Augustinus von Hippo',dates:'354–430',role:'Bischof und Kirchenlehrer',classificationNote:'Von den Reformatoren besonders hoch geschätzt.',bio:'Er hat die Anfangskapitel der Genesis mehrfach ausgelegt, vor allem in De Genesi ad litteram, den Confessiones und De civitate Dei.'},
+          h:{name:'Hieronymus',dates:'ca. 347–420',role:'Gelehrter, Bibelübersetzer (Vulgata)',classificationNote:'Von den Reformatoren als Sprachgelehrter geschätzt.',bio:'Er übersetzte aus dem Hebräischen ins Lateinische und erläuterte schwierige Stellen in den Hebräischen Fragen zur Genesis.'}
+        };
+        const greekLexicon = D.lex;
+        Object.assign(FATHERS, D.fathers || {});
+        const churchFathers = {};
+        Object.keys(D.focus).forEach(k => churchFathers[k] = Object.assign({focus: D.focus[k]}, FATHERS[k]));
+
+        function renderFrame() {
+            const pad = n => 'genesis-' + String(n).padStart(2,'0') + '.html';
+            const side = 'px-4 py-2 rounded-lg bg-parchment-200 text-parchment-900 font-sans text-xs font-medium border border-parchment-300 shadow-sm';
+            const btn = (n, label) => (n < 1 || n > 50)
+                ? `<span class="${side} opacity-40">${label}</span>`
+                : `<a href="${pad(n)}" class="${side} hover:bg-parchment-300 transition">${label}</a>`;
+            const nav = btn(D.n-1, D.n > 1 ? '‹ Kapitel ' + (D.n-1) : '‹ Anfang')
+                + `<a href="index.html" class="px-5 py-2 rounded-lg bg-burgundy-800 text-parchment-50 font-sans text-xs font-semibold tracking-wider uppercase border border-gold-600/40">Kapitel ${D.n}</a>`
+                + btn(D.n+1, D.n < 50 ? 'Kapitel ' + (D.n+1) + ' ›' : 'Ende ›');
+            document.querySelectorAll('.chapnav').forEach(e => { e.innerHTML = nav; });
+            const set = (id, v) => document.getElementById(id).innerHTML = v;
+            set('h-title', 'Genesis Kapitel ' + D.n); set('h-label', D.label); set('h-sub', D.title);
+            set('h-intro', D.intro); set('h-motto', D.motto);
+        }
+
+        // ==========================================
+        // ZUSTAND & STEUERUNG
+        // ==========================================
+        let activeFilters = { greek: true, history: true, fathers: true };
+        const CHAPTER = D.n;
+        const NOTES_KEY = 'gen' + CHAPTER + '_notes';
+        let userNotes = {};
+        try { userNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch (e) {}
+
+        function renderStudy() {
+            const container = document.getElementById('study-container');
+            container.innerHTML = '';
+
+            D.sections.forEach(section => {
+                const sectionEl = document.createElement('section');
+                sectionEl.id = 's' + D.sections.indexOf(section);
+                sectionEl.className = 'folio-page rounded-2xl border border-parchment-300 overflow-hidden scroll-mt-16';
+
+                let html = `
+                    <div class="bg-parchment-100/90 px-5 sm:px-8 py-5 border-b border-parchment-300">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-burgundy-900">
+                                ${section.title}
+                            </h3>
+                            <span class="font-sans text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded bg-parchment-200 text-parchment-900 border border-parchment-300">
+                                ${section.range}
+                            </span>
+                        </div>
+                        <p class="font-serif italic text-stone-700 text-base mt-1.5">
+                            ${section.intro}
+                        </p>
+                    </div>
+                    <div class="divide-y divide-parchment-200">
+                `;
+
+                section.blocks.forEach((block, idx) => {
+                    const blockKey = `s${D.sections.indexOf(section)}-${idx}`;
+                    const savedNote = userNotes[blockKey] || '';
+
+                    let commentaryParts = [];
+                    if (activeFilters.history && block.history) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-amber-700/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-amber-800 block mb-0.5">Historischer Kontext</span>
+                                <div class="text-stone-800">${block.history}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.greek && block.greek) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-sky-800/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-sky-900 block mb-0.5">Hebräische Wortanalyse</span>
+                                <div class="text-stone-800">${block.greek}</div>
+                            </div>
+                        `);
+                    }
+                    if (block.note) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-amber-700/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-amber-800 block mb-0.5">Überblick zur Liste</span>
+                                <div class="text-stone-800">${block.note}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.fathers && block.fathers) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-burgundy-800/70">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-800 block mb-0.5">Kirchenväter</span>
+                                <div class="text-stone-800">${block.fathers}</div>
+                            </div>
+                        `);
+                    }
+
+                    const commentaryHtml = commentaryParts.length > 0
+                        ? `<div class="space-y-3.5 font-serif italic text-[15.5px] sm:text-base leading-relaxed">${commentaryParts.join('')}</div>`
+                        : `<div class="font-sans text-xs text-stone-400 italic">Alle Kommentar-Ebenen sind ausgeblendet.</div>`;
+
+                    html += `
+                        <div class="p-5 sm:p-8 bg-parchment-50 max-w-4xl mx-auto">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-gold-700">
+                                    Genesis ${CHAPTER},${block.verses}
+                                </span>
+                                <button onclick="toggleNoteBox('${blockKey}')" class="text-xs font-sans text-stone-400 hover:text-burgundy-800 flex items-center gap-1 transition no-print">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    ${savedNote ? 'Notiz bearbeiten' : 'Notiz'}
+                                </button>
+                            </div>
+                            <p class="font-serif text-xl sm:text-[21px] leading-[1.8] text-parchment-900 mb-5">
+                                ${block.text.map(v => `<span class="verse-num">${v[0]}</span>${v[1]}`).join(' ')}
+                            </p>
+                            <div class="bg-parchment-100/80 rounded-xl p-4 sm:p-5 border border-parchment-300/80">
+                                ${commentaryHtml}
+                            </div>
+                            ${renderNoteArea(blockKey, savedNote)}
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                sectionEl.innerHTML = html;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function renderNoteArea(blockKey, savedNote) {
+            const isHidden = savedNote ? '' : 'hidden';
+            return `
+                <div id="note-box-${blockKey}" class="${isHidden} mt-4 pt-3 border-t border-parchment-200 no-print">
+                    <label class="block font-sans text-[11px] font-medium text-stone-500 mb-1">Eigene Studiennotiz:</label>
+                    <textarea 
+                        onchange="saveNote('${blockKey}', this.value)"
+                        onkeyup="saveNote('${blockKey}', this.value)"
+                        rows="2" 
+                        placeholder="Deine Gedanken..."
+                        class="w-full rounded-lg bg-white border border-parchment-300 p-2 text-xs font-sans text-parchment-900 focus:outline-none focus:border-gold-600"
+                    >${savedNote.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+                </div>
+            `;
+        }
+
+        function toggleNoteBox(blockKey) {
+            const box = document.getElementById(`note-box-${blockKey}`);
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) box.querySelector('textarea').focus();
+            }
+        }
+
+        function saveNote(blockKey, text) {
+            if (text.trim() === '') delete userNotes[blockKey];
+            else userNotes[blockKey] = text;
+            try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch (e) {}
+        }
+
+        function toggleFilter(type) {
+            activeFilters[type] = !activeFilters[type];
+            const btn = document.getElementById(`filter-${type}`);
+            if (activeFilters[type]) btn.classList.remove('opacity-45', 'line-through');
+            else btn.classList.add('opacity-45', 'line-through');
+            renderStudy();
+        }
+
+        function openGreek(key) {
+            const item = greekLexicon[key];
+            if (!item) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Hebräisches Wort';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-sky-900/10 text-sky-900 border border-sky-800/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <div dir="rtl" class="text-left text-3xl font-serif font-bold text-greek-800">${item.he}</div>
+                    <div class="text-sm font-sans text-stone-500 mt-0.5">Umschrift: <span class="italic font-medium text-stone-700">${item.tr}</span> · Wörtlich: <span class="font-medium text-stone-700">${item.lit}</span></div>
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Bedeutung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${item.mean}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-1">Theologische Tiefe</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${item.theo}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        
+        function openFather(key) {
+            const father = churchFathers[key];
+            if (!father) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Kirchenväter';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-red-900/10 text-burgundy-900 border border-red-900/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <h3 class="text-2xl font-display font-bold text-burgundy-900">${father.name}</h3>
+                    <div class="text-xs font-sans text-stone-600 mt-0.5">${father.dates} · ${father.role}</div>
+                    ${father.classificationNote ? `<p class="text-xs font-sans text-burgundy-800 mt-1.5 font-medium">${father.classificationNote}</p>` : ''}
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Biografie & Einordnung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${father.bio}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-gold-700 mb-1">Schwerpunkt in Gen ${CHAPTER}</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${father.focus}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'detail-modal') closeModal();
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        document.addEventListener('DOMContentLoaded', () => { renderFrame(); renderStudy(); });
+    </script>
+</body>
+</html>
