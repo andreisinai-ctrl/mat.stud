@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!--
+    ANWEISUNGEN (nicht löschen, Details in ANLEITUNG.md):
+    Drei Ebenen je Block: greek (griechische Wortanalyse), history, fathers.
+    Nur auch protestantisch geschätzte Kirchenväter. Keine Zitate in Anführungszeichen.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johannes 21 – Interaktive Studienausgabe</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+/* ===== Gemeinsames Theme-Skript für alle Kapitel ===== */
+/* Einbinden direkt NACH dem Tailwind-CDN-Skript im <head>. Ersetzt den alten tailwind.config-Block. */
+
+(function () {
+    // 1) Theme sofort setzen (vor dem ersten Rendern, kein Aufblitzen)
+    try {
+        var t = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (t === 'dark' || (!t && prefersDark)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+
+    // 3) Umschalten
+    function isDark() {
+        return document.documentElement.classList.contains('dark');
+    }
+    function applyTheme(dark) {
+        document.documentElement.classList.toggle('dark', dark);
+        var btn = document.getElementById('theme-toggle-float');
+        if (btn) btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    window.toggleTheme = function () {
+        var next = !isDark();
+        applyTheme(next);
+        try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch (e) {}
+    };
+
+    // 4) Systemeinstellung live verfolgen, solange keine manuelle Wahl gespeichert ist
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function (e) {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (err) {}
+            if (!stored) applyTheme(e.matches);
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+    }
+
+    // 5) Schwebenden Umschalt-Button einfügen
+    document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.createElement('button');
+        btn.id = 'theme-toggle-float';
+        btn.type = 'button';
+        btn.className = 'no-print';
+        btn.title = 'Hell/Dunkel umschalten';
+        btn.setAttribute('aria-label', 'Dunkelmodus umschalten');
+        btn.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+        btn.onclick = window.toggleTheme;
+        btn.innerHTML =
+            '<svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>' +
+            '<svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>';
+        document.body.appendChild(btn);
+    });
+})();
+
+    </script>
+    <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1\.5{margin-top:.375rem}.mt-12{margin-top:3rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-5{height:1.25rem}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scroll-mt-16{scroll-margin-top:4rem}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1\.5{row-gap:.375rem}.space-y-10>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-parchment-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(var(--parchment-200)/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-amber-700{--tw-border-opacity:1;border-color:rgb(180 83 9/var(--tw-border-opacity,1))}.border-amber-700\/60{border-color:rgba(180,83,9,.6)}.border-amber-800{--tw-border-opacity:1;border-color:rgb(146 64 14/var(--tw-border-opacity,1))}.border-amber-800\/30{border-color:rgba(146,64,14,.3)}.border-burgundy-800\/70{border-color:rgb(var(--burgundy-800)/.7)}.border-emerald-700\/60{border-color:rgba(4,120,87,.6)}.border-emerald-800\/30{border-color:rgba(6,95,70,.3)}.border-gold-600\/40{border-color:rgb(var(--gold-600)/.4)}.border-parchment-200{--tw-border-opacity:1;border-color:rgb(var(--parchment-200)/var(--tw-border-opacity,1))}.border-parchment-300{--tw-border-opacity:1;border-color:rgb(var(--parchment-300)/var(--tw-border-opacity,1))}.border-parchment-300\/80{border-color:rgb(var(--parchment-300)/.8)}.border-red-900{--tw-border-opacity:1;border-color:rgb(127 29 29/var(--tw-border-opacity,1))}.border-red-900\/30{border-color:rgba(127,29,29,.3)}.border-sky-800{--tw-border-opacity:1;border-color:rgb(7 89 133/var(--tw-border-opacity,1))}.border-sky-800\/30{border-color:rgba(7,89,133,.3)}.border-sky-800\/60{border-color:rgba(7,89,133,.6)}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9/var(--tw-bg-opacity,1))}.bg-amber-800\/10{background-color:rgba(146,64,14,.1)}.bg-burgundy-800{--tw-bg-opacity:1;background-color:rgb(var(--burgundy-800)/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.bg-emerald-800\/10{background-color:rgba(6,95,70,.1)}.bg-parchment-100{--tw-bg-opacity:1;background-color:rgb(var(--parchment-100)/var(--tw-bg-opacity,1))}.bg-parchment-100\/80{background-color:rgb(var(--parchment-100)/.8)}.bg-parchment-100\/90{background-color:rgb(var(--parchment-100)/.9)}.bg-parchment-100\/95{background-color:rgb(var(--parchment-100)/.95)}.bg-parchment-200{--tw-bg-opacity:1;background-color:rgb(var(--parchment-200)/var(--tw-bg-opacity,1))}.bg-parchment-50{--tw-bg-opacity:1;background-color:rgb(var(--parchment-50)/var(--tw-bg-opacity,1))}.bg-red-900\/10{background-color:rgba(127,29,29,.1)}.bg-sky-800{--tw-bg-opacity:1;background-color:rgb(7 89 133/var(--tw-bg-opacity,1))}.bg-sky-800\/10{background-color:rgba(7,89,133,.1)}.bg-sky-900\/10{background-color:rgba(12,74,110,.1)}.bg-stone-950\/60{background-color:rgba(12,10,9,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:.75rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:Cormorant Garamond,Georgia,serif}.font-sans{font-family:Inter,system-ui,sans-serif}.font-serif{font-family:Crimson Pro,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15\.5px\]{font-size:15.5px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.not-italic{font-style:normal}.leading-\[1\.8\]{line-height:1.8}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-burgundy-800{--tw-text-opacity:1;color:rgb(var(--burgundy-800)/var(--tw-text-opacity,1))}.text-burgundy-900{--tw-text-opacity:1;color:rgb(var(--burgundy-900)/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-gold-700{--tw-text-opacity:1;color:rgb(var(--gold-700)/var(--tw-text-opacity,1))}.text-greek-800{--tw-text-opacity:1;color:rgb(var(--greek-800)/var(--tw-text-opacity,1))}.text-parchment-50{--tw-text-opacity:1;color:rgb(var(--parchment-50)/var(--tw-text-opacity,1))}.text-parchment-800{--tw-text-opacity:1;color:rgb(var(--parchment-800)/var(--tw-text-opacity,1))}.text-parchment-900{--tw-text-opacity:1;color:rgb(var(--parchment-900)/var(--tw-text-opacity,1))}.text-red-950{--tw-text-opacity:1;color:rgb(69 10 10/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.opacity-45{opacity:.45}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-amber-200\/60 ::-moz-selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60 ::selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60::-moz-selection{background-color:hsla(48,97%,77%,.6)}.selection\:bg-amber-200\/60::selection{background-color:hsla(48,97%,77%,.6)}.hover\:bg-parchment-200:hover{--tw-bg-opacity:1;background-color:rgb(var(--parchment-200)/var(--tw-bg-opacity,1))}.hover\:bg-parchment-300:hover{--tw-bg-opacity:1;background-color:rgb(var(--parchment-300)/var(--tw-bg-opacity,1))}.hover\:text-burgundy-800:hover{--tw-text-opacity:1;color:rgb(var(--burgundy-800)/var(--tw-text-opacity,1))}.hover\:text-stone-900:hover{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.focus\:border-gold-600:focus{--tw-border-opacity:1;border-color:rgb(var(--gold-600)/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-\[21px\]{font-size:21px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style>
+        body {
+            background-color: #F7F3E8;
+            color: #262018;
+            background-image: radial-gradient(#DFD2B5 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+
+        .folio-page {
+            background-color: #FCFBF7;
+            box-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+        }
+
+        .greek-term {
+            border-bottom: 1.5px dotted #1E4E79;
+            color: #15395B;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .greek-term:hover {
+            background-color: #E2ECF5;
+            border-bottom-style: solid;
+        }
+
+        .father-link {
+            color: #7C2D12;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 1px dashed #7C2D12;
+            transition: color 0.15s ease;
+        }
+        .father-link:hover {
+            color: #B48327;
+            border-bottom-color: #B48327;
+        }
+
+        .verse-num {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #8F6519;
+            vertical-align: super;
+            margin-right: 2px;
+            user-select: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7F3E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4C3A3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B48327;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; }
+            .folio-page { box-shadow: none; }
+        }
+    </style>
+    <style>
+/* ===== Gemeinsamer Dark Mode für alle Kapitel ===== */
+/* Einbinden NACH dem <style>-Block der Seite, damit diese Regeln die alten Farbwerte überschreiben. */
+
+:root {
+    --parchment-50: 252 251 247;
+    --parchment-100: 247 243 232;
+    --parchment-200: 239 231 212;
+    --parchment-300: 223 210 181;
+    --parchment-800: 61 53 41;
+    --parchment-900: 38 32 24;
+    --burgundy-700: 124 45 18;
+    --burgundy-800: 101 34 20;
+    --burgundy-900: 74 22 13;
+    --gold-600: 180 131 39;
+    --gold-700: 143 101 25;
+    --greek-50: 240 245 249;
+    --greek-700: 30 78 121;
+    --greek-800: 21 57 91;
+
+    --body-bg: #F7F3E8;
+    --body-fg: #262018;
+    --body-dot: #DFD2B5;
+    --folio-bg: #FCFBF7;
+    --folio-shadow: 0 10px 35px -5px rgba(38, 32, 24, 0.12), 0 0 1px 1px rgba(180, 131, 39, 0.25);
+    --greek-term-fg: #15395B;
+    --greek-term-border: #1E4E79;
+    --greek-term-hover: #E2ECF5;
+    --father-fg: #7C2D12;
+    --father-hover: #B48327;
+    --verse-num: #8F6519;
+    --scroll-track: #F7F3E8;
+    --scroll-thumb: #D4C3A3;
+    --scroll-thumb-hover: #B48327;
+}
+
+:root.dark {
+    color-scheme: dark;
+
+    --parchment-50: 28 24 19;
+    --parchment-100: 36 31 25;
+    --parchment-200: 46 40 32;
+    --parchment-300: 70 60 47;
+    --parchment-800: 217 207 184;
+    --parchment-900: 238 231 214;
+    --burgundy-700: 224 145 122;
+    --burgundy-800: 232 168 146;
+    --burgundy-900: 240 190 170;
+    --gold-600: 212 166 74;
+    --gold-700: 224 184 96;
+    --greek-50: 26 36 48;
+    --greek-700: 127 178 224;
+    --greek-800: 166 203 238;
+
+    --body-bg: #14110D;
+    --body-fg: #E8E0CF;
+    --body-dot: #2A241C;
+    --folio-bg: #1C1813;
+    --folio-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(212, 166, 74, 0.22);
+    --greek-term-fg: #A6CBEE;
+    --greek-term-border: #7FB2E0;
+    --greek-term-hover: #1F3045;
+    --father-fg: #E8A892;
+    --father-hover: #E0B860;
+    --verse-num: #D4A64A;
+    --scroll-track: #14110D;
+    --scroll-thumb: #4A4132;
+    --scroll-thumb-hover: #D4A64A;
+}
+
+/* Bestehende Klassen auf Variablen umstellen (überschreibt die festen Werte der Seite) */
+body {
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    background-image: radial-gradient(var(--body-dot) 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+.folio-page { background-color: var(--folio-bg); box-shadow: var(--folio-shadow); }
+.greek-term { border-bottom-color: var(--greek-term-border); color: var(--greek-term-fg); }
+.greek-term:hover { background-color: var(--greek-term-hover); }
+.father-link { color: var(--father-fg); border-bottom-color: var(--father-fg); }
+.father-link:hover { color: var(--father-hover); border-bottom-color: var(--father-hover); }
+.verse-num { color: var(--verse-num); }
+::-webkit-scrollbar-track { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* Overrides für feste Tailwind-Standardfarben */
+.dark ::selection { background: rgba(212, 166, 74, 0.35); color: #fff; }
+
+.dark .bg-burgundy-800 { background-color: #7C2D12; color: #fff; }
+.dark .hover\:bg-burgundy-900:hover { background-color: #933818; }
+
+.dark .text-stone-400 { color: #8F8575; }
+.dark .text-stone-500 { color: #A39A89; }
+.dark .text-stone-600 { color: #B8AF9D; }
+.dark .text-stone-700 { color: #CFC7B5; }
+.dark .text-stone-800 { color: #E3DCCB; }
+.dark .hover\:text-stone-900:hover { color: #FFFFFF; }
+
+.dark .text-sky-900 { color: #9CC6EE; }
+.dark .text-amber-900,
+.dark .text-amber-800 { color: #E6BF78; }
+.dark .text-red-950 { color: #F0B8A8; }
+.dark .border-sky-800\/30 { border-color: rgba(127, 178, 224, 0.4); }
+.dark .border-amber-800\/30 { border-color: rgba(224, 184, 96, 0.4); }
+.dark .border-red-900\/30 { border-color: rgba(232, 168, 146, 0.4); }
+.dark .border-amber-700\/60 { border-color: rgba(224, 184, 96, 0.6); }
+.dark .border-sky-800\/60 { border-color: rgba(127, 178, 224, 0.6); }
+
+.dark .bg-white { background-color: #1A1611; }
+.dark .hover\:bg-sky-50:hover { background-color: #1B2733; }
+.dark .hover\:bg-amber-50:hover { background-color: #2A2214; }
+.dark textarea::placeholder { color: #8F8575; }
+
+/* Schwebender Umschalt-Button (wird von theme.js eingefügt) */
+#theme-toggle-float {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 40;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    background-color: rgb(var(--parchment-50));
+    color: rgb(var(--gold-700));
+    border: 1px solid rgb(var(--parchment-300));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    transition: background-color 0.2s ease;
+}
+#theme-toggle-float:hover { background-color: rgb(var(--parchment-200)); }
+#theme-toggle-float svg { width: 1.2rem; height: 1.2rem; }
+#theme-toggle-float .icon-sun { display: none; }
+.dark #theme-toggle-float .icon-sun { display: block; }
+.dark #theme-toggle-float .icon-moon { display: none; }
+
+@media print {
+    #theme-toggle-float { display: none !important; }
+    body { background: white; color: #262018; background-image: none; }
+    .folio-page { box-shadow: none; }
+}
+
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200/60">
+    <!-- Schmale Kopfleiste: Titel + Ebenen-Schalter -->
+    <header class="sticky top-0 z-30 bg-parchment-100/95 backdrop-blur-md border-b border-parchment-300 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+            <h1 class="font-display text-lg sm:text-xl font-bold text-parchment-900 tracking-tight">
+                <span id="h-title"></span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-sans">
+                <button onclick="toggleFilter('greek')" id="filter-greek" class="filter-chip active px-2.5 py-1 rounded-full border border-sky-800/30 bg-sky-800/10 text-sky-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-sky-800"></span> Griechisch
+                </button>
+                <button onclick="toggleFilter('history')" id="filter-history" class="filter-chip active px-2.5 py-1 rounded-full border border-amber-800/30 bg-amber-800/10 text-amber-900 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-amber-700"></span> Historie
+                </button>
+                <button onclick="toggleFilter('fathers')" id="filter-fathers" class="filter-chip active px-2.5 py-1 rounded-full border border-red-900/30 bg-red-900/10 text-red-950 font-medium flex items-center gap-1 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-burgundy-800"></span> Kirchenväter
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Haupt-Container (Buchseite / Folio) -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+        <nav aria-label="Obere Kapitel-Navigation" class="chapnav mb-6 pb-4 border-b border-parchment-300 flex items-center justify-between no-print"></nav>
+
+        <!-- Einführungskasten -->
+        <div class="folio-page rounded-xl p-5 sm:p-7 mb-8 border border-parchment-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-parchment-200 pb-4 mb-4">
+                <div>
+                    <span class="text-xs font-sans uppercase tracking-widest text-gold-700 font-semibold" id="h-label"></span>
+                    <h2 id="h-sub" class="font-display text-2xl sm:text-3xl font-bold text-parchment-900 mt-0.5"></h2>
+                </div>
+                <div class="text-xs font-sans text-stone-600 bg-parchment-100 px-3.5 py-2 rounded-lg border border-parchment-300">
+                    <strong class="text-parchment-900">Tipp:</strong> Klicke auf <span class="greek-term">blaue Begriffe</span> für den griechischen Urtext oder auf <span class="father-link">Ausleger-Namen</span> für Kommentare.
+                </div>
+            </div>
+            <p id="h-intro" class="font-serif text-base sm:text-lg text-stone-700 leading-relaxed"></p>
+        </div>
+
+
+        <!-- Dynamisch gerenderte Bibelabschnitte -->
+        <div id="study-container" class="space-y-10">
+            <!-- Inhalte werden über JavaScript aufgebaut -->
+        </div>
+
+        <nav aria-label="Kapitel-Navigation" class="chapnav mt-12 pt-6 border-t border-parchment-300 flex items-center justify-between no-print"></nav>
+
+    </main>
+
+    <!-- Fußzeile -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-12 border-t border-parchment-300 text-center text-xs font-sans text-stone-600">
+        <p class="font-serif italic text-sm text-parchment-800 mb-1">
+            <span id="h-motto"></span>
+        </p>
+        <p>Interaktive Studienbibel · griechische Wortanalyse, historische Einordnung und Kirchenväter · Bibeltext: Elberfelder 1905 (gemeinfrei).</p>
+    </footer>
+
+    <!-- Modal / Detail-Karte -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-parchment-50 border border-parchment-300 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden transform transition-all">
+            <div id="modal-header" class="px-6 py-4 bg-parchment-100 border-b border-parchment-300 flex items-center justify-between">
+                <span id="modal-badge" class="text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded"></span>
+                <button onclick="closeModal()" class="text-stone-500 hover:text-stone-900 p-1 rounded-lg hover:bg-parchment-200 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 font-serif text-parchment-900 space-y-4 max-h-[75vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        const D = /*DATA*/{"n": 21, "label": "Johannes 21", "title": "Am See: Der Auftrag für Petrus", "intro": "Der Auferstandene zeigt sich noch einmal, diesmal bei der Arbeit am See. Nach dem Frühstück fragt er Petrus dreimal nach seiner Liebe und vertraut ihm seine Schafe an.", "motto": "„Simon, Sohn Jonas’, hast du mich lieb? … Herr, du weißt alles; du erkennst, daß ich dich lieb habe.“ (Johannes 21,17)", "focus": {"u": "Der Fischfang als Bild der Kirche; Petrus und Johannes als zwei Weisen des Lebens", "c": "Hirtensorge als Beweis der Liebe; Vergebung ohne Vorwurf"}, "lex": {"phaneroo": {"gr": "φανερόω", "tr": "phaneroō", "lit": "sichtbar machen, offenbaren", "mean": "Etwas Verborgenes tritt ans Licht. Bei Johannes ein Wort für Jesu ganzes Wirken (1,31; 2,11).", "theo": "Der Auferstandene wird nicht zufällig entdeckt. Er zeigt sich, wem und wann er will, und zwar mitten im Alltag."}, "diktyon": {"gr": "δίκτυον", "tr": "diktyon", "lit": "Netz", "mean": "Allgemeines Wort für ein Fischernetz.", "theo": "Ohne Jesus bleibt es leer, auf sein Wort hin wird es voll und zerreißt nicht. Viele Ausleger dachten dabei an die Kirche."}, "anthrakia": {"gr": "ἀνθρακιά", "tr": "anthrakia", "lit": "Kohlenfeuer", "mean": "Ein Haufen glühender Holzkohle. Im Neuen Testament nur in 18,18 und 21,9.", "theo": "An einem Kohlenfeuer hat Petrus Jesus verleugnet. An einem Kohlenfeuer darf er nun seine Liebe bekennen."}, "agapao": {"gr": "ἀγαπάω", "tr": "agapaō", "lit": "lieben", "mean": "Bei Johannes das häufigste Verb für die Liebe Gottes und der Glaubenden.", "theo": "Jesus fragt zweimal mit diesem Wort. Entscheidend ist im Kapitel, dass aus der Liebe zu ihm die Sorge für andere folgt."}, "phileo": {"gr": "φιλέω", "tr": "phileō", "lit": "lieb haben, Freund sein", "mean": "Ein Verb für Zuneigung und Freundschaft, bei Johannes oft gleichbedeutend mit <em>agapaō<\/em>.", "theo": "Petrus antwortet dreimal so, und beim dritten Mal nimmt Jesus sein Wort auf. Petrus beruft sich nicht mehr auf seine Treue, sondern auf Jesu Wissen."}, "poimaino": {"gr": "ποιμαίνω", "tr": "poimainō", "lit": "hüten, als Hirte leiten", "mean": "Umfasst alles, was ein Hirte tut: führen, schützen, versorgen.", "theo": "Die Herde bleibt Jesu Eigentum: „meine Schafe“. Petrus wird Hirte unter dem guten Hirten (10,11)."}, "akoloutheo": {"gr": "ἀκολουθέω", "tr": "akoloutheō", "lit": "nachfolgen, hinterhergehen", "mean": "Wörtlich hinter jemandem hergehen, dann Schüler sein.", "theo": "Was in 13,36 noch nicht möglich war, wird nun zum Auftrag. Das letzte Wort Jesu im Evangelium heißt: Folge du mir nach."}, "meno": {"gr": "μένω", "tr": "menō", "lit": "bleiben", "mean": "Leitwort des Evangeliums für dauernde Gemeinschaft, hier zugleich: am Leben bleiben.", "theo": "Jeder Jünger hat seinen eigenen Weg. Der eine folgt bis in den Tod, der andere bleibt als Zeuge."}}, "sections": [{"title": "Der Fischfang am See", "intro": "Eine Nacht lang fangen die Jünger nichts. Am Morgen steht einer am Ufer, den sie zuerst nicht erkennen.", "range": "Joh 21,1–14", "blocks": [{"verses": "1–6", "text": [[1, "Nach diesem <span class=\"greek-term\" onclick=\"openGreek('phaneroo')\">offenbarte<\/span> Jesus sich wiederum den Jüngern am See von Tiberias. Er offenbarte sich aber also:"], [2, "Simon Petrus und Thomas, genannt Zwilling, und Nathanael, der von Kana in Galiläa war, und die Söhne des Zebedäus und zwei andere von seinen Jüngern waren zusammen. Simon Petrus spricht zu ihnen:"], [3, "Ich gehe hin fischen. Sie sprechen zu ihm: Auch wir gehen mit dir. Sie gingen hinaus und stiegen in das Schiff; und in jener Nacht fingen sie nichts."], [4, "Als aber schon der frühe Morgen anbrach, stand Jesus am Ufer; doch wußten die Jünger nicht, daß es Jesus sei."], [5, "Jesus spricht nun zu ihnen: Kindlein, habt ihr wohl etwas zu essen? Sie antworteten ihm: Nein."], [6, "Er aber sprach zu ihnen: Werfet das <span class=\"greek-term\" onclick=\"openGreek('diktyon')\">Netz<\/span> auf der rechten Seite des Schiffes aus, und ihr werdet finden. Da warfen sie es aus und vermochten es vor der Menge der Fische nicht mehr zu ziehen."]], "history": "Der See Genezareth heißt hier nach der Stadt Tiberias, die Herodes Antipas um das Jahr 20 zu Ehren des Kaisers Tiberius gründete. Nachts zu fischen war üblich, weil die Fische dann höher kommen und die Netze nicht sehen. 1986 fand man am Ufer ein Boot aus dieser Zeit, gut acht Meter lang. Kapitel 21 wirkt nach 20,30–31 wie ein Nachtrag, steht aber in allen vollständigen Handschriften. Einen ähnlichen Fang erzählt Lukas 5,1–11 zu Beginn.", "greek": "<span class=\"greek-term\" onclick=\"openGreek('phaneroo')\"><em>Ephanerōsen<\/em><\/span>, „er offenbarte“, steht in Vers 1 zweimal und kehrt in Vers 14 wieder. Nur hier nennt Johannes „die Söhne des Zebedäus“. <em>Paidia<\/em>, „Kinder“, ist eine freundliche Anrede. <em>Prosphagion<\/em> meint etwas zum Brot, meist Fisch. Die Frage beginnt mit <em>mē<\/em> und rechnet mit einem Nein. Nacht ohne Fang und Morgen mit Jesus stehen sich gegenüber; dazu passt 15,5: Ohne ihn können sie nichts tun.", "fathers": "<span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> fragt, ob die Jünger zum alten Beruf zurückkehren durften. Fischen ist ehrliche Arbeit, sagt er; auch Paulus verdiente sein Brot mit den Händen (Traktat 122,2–4). Den Fang vergleicht er mit dem früheren bei Lukas: Jener zeigt die Kirche, wie sie jetzt ist, dieser, wie sie am Ende sein wird (Traktat 122,7). <span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> erklärt, dass Jesus sich nach Ostern nur zeigte, wenn er es wollte (Homilie 87)."}, {"verses": "7–10", "text": [[7, "Da sagt jener Jünger, welchen Jesus liebte zu Petrus: Es ist der Herr. Simon Petrus nun, als er hörte, daß es der Herr sei, gürtete das Oberkleid um (denn er war nackt) und warf sich in den See."], [8, "Die anderen Jünger aber kamen in dem Schifflein, (denn sie waren nicht weit vom Lande, sondern bei zweihundert Ellen) und zogen das Netz mit den Fischen nach."], [9, "Als sie nun ans Land ausstiegen, sehen sie ein <span class=\"greek-term\" onclick=\"openGreek('anthrakia')\">Kohlenfeuer<\/span> liegen und Fisch darauf liegen und Brot."], [10, "Jesus spricht zu ihnen: Bringet her von den Fischen, die ihr jetzt gefangen habt."]], "history": "Zweihundert Ellen sind ungefähr neunzig Meter. „Nackt“ kann heißen, dass Petrus nur ein leichtes Arbeitsgewand trug. Zum Gruß gehörte es, ordentlich bekleidet zu sein; darum zieht er etwas über, obwohl er ins Wasser springt. Brot und gegrillter Fisch waren am See die einfache Alltagskost. Als Jesus die Menge speiste, gab es ebenfalls Brot und Fisch, und auch das geschah in dieser Gegend (6,1–13).", "greek": "<em>Ho kyrios estin<\/em>, „Es ist der Herr“: Wie am Grab erkennt der geliebte Jünger zuerst, und Petrus handelt zuerst. <em>Ependytēs<\/em> ist ein Überwurf und kommt im Neuen Testament nur hier vor. <span class=\"greek-term\" onclick=\"openGreek('anthrakia')\"><em>Anthrakia<\/em><\/span>, „Kohlenfeuer“, erinnert an den Hof des Hohenpriesters (18,18). <em>Opsarion<\/em> bezeichnet Fisch als Speise und steht auch in 6,9. Jesus hat das Mahl schon bereitet und lässt die Jünger trotzdem etwas beitragen.", "fathers": "<span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> beschreibt die beiden Jünger nach ihrer Art: Johannes sieht schärfer, Petrus brennt heißer. Der eine erkennt den Herrn, der andere ist als Erster bei ihm (Homilie 87). <span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> achtet auf das Ufer. Beim ersten Fang saß Jesus im Boot, jetzt steht er am festen Land. Das Meer ist für ihn die Welt, das Ufer ihr Ende und die Ruhe danach (Traktat 122,6–7)."}, {"verses": "11–14", "text": [[11, "Da ging Simon Petrus hinauf und zog das <span class=\"greek-term\" onclick=\"openGreek('diktyon')\">Netz<\/span> voll großer Fische, hundertdreiundfünfzig, auf das Land; und wiewohl ihrer so viele waren, zerriß das Netz nicht."], [12, "Jesus spricht zu ihnen: Kommt her, frühstücket. Keiner aber von den Jüngern wagte ihn zu fragen: Wer bist du? da sie wußten, daß es der Herr sei."], [13, "Jesus kommt und nimmt das Brot und gibt es ihnen, und gleicherweise den Fisch."], [14, "Dies ist schon das dritte Mal, daß Jesus sich den Jüngern offenbarte, nachdem er aus den Toten auferweckt war."]], "history": "Fische wurden nach dem Fang gezählt und geteilt; auch Steuern fielen darauf an. Eine genaue Zahl kann daher einfach Erinnerung sein. Weshalb gerade 153, ist nicht geklärt. Eine verbreitete Erklärung sagt, antike Forscher hätten 153 Fischarten gekannt; sie geht auf Hieronymus zurück, ist aber in den erhaltenen Quellen so nicht nachweisbar. Hesekiel 47,10 verheißt Fischer und viele Fische am belebten Wasser. „Das dritte Mal“ zählt die Erscheinungen vor den Jüngern in Kapitel 20 mit.", "greek": "<em>Helkyō<\/em>, „ziehen“, stand in 12,32: Jesus will alle zu sich ziehen. Das <span class=\"greek-term\" onclick=\"openGreek('diktyon')\">Netz<\/span> zerreißt nicht, <em>ouk eschisthē<\/em>; mit demselben Verb hieß es vom Leibrock, man wolle ihn nicht zerreißen (19,24). <em>Aristēsate<\/em> meint die erste Mahlzeit des Tages. In Vers 13 stehen „nimmt“ und „gibt“ wie in 6,11. Das kann an das Abendmahl erinnern, wird aber nicht gesagt. <em>Egertheis<\/em> heißt „auferweckt“.", "fathers": "<span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> rechnet: Zehn steht für die Gebote, sieben für den Geist, und die Zahlen von eins bis siebzehn ergeben zusammen 153. So sieht er alle, die durch Gnade das Gesetz erfüllen (Traktat 122,8). Den gebratenen Fisch deutet er auf den leidenden Christus (Traktat 123,2). <span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> bleibt näher am Text: Die Jünger wagen aus Ehrfurcht nicht zu fragen, denn seine Gestalt war verändert (Homilie 87)."}]}, {"title": "Liebst du mich?", "intro": "Dreimal hat Petrus verleugnet, dreimal wird er gefragt. Aus der Antwort wird ein Auftrag.", "range": "Joh 21,15–20", "blocks": [{"verses": "15–17", "text": [[15, "Als sie nun gefrühstückt hatten, spricht Jesus zu Simon Petrus: Simon, Sohn Jonas', <span class=\"greek-term\" onclick=\"openGreek('agapao')\">liebst<\/span> du mich mehr als diese? Er spricht zu ihm: Ja, Herr, du weißt, daß ich dich <span class=\"greek-term\" onclick=\"openGreek('phileo')\">lieb<\/span> habe. Spricht er zu ihm: Weide meine Lämmlein."], [16, "Wiederum spricht er zum zweiten Male zu ihm: Simon, Sohn Jonas', <span class=\"greek-term\" onclick=\"openGreek('agapao')\">liebst<\/span> du mich? Er spricht zu ihm: Ja, Herr, du weißt, daß ich dich lieb habe. Spricht er zu ihm: <span class=\"greek-term\" onclick=\"openGreek('poimaino')\">Hüte<\/span> meine Schafe."], [17, "Er spricht zum dritten Male zu ihm: Simon, Sohn Jonas', hast du mich <span class=\"greek-term\" onclick=\"openGreek('phileo')\">lieb<\/span>? Petrus wurde traurig, daß er zum dritten Male zu ihm sagte: Hast du mich lieb? und sprach zu ihm: Herr, du weißt alles; du erkennst, daß ich dich lieb habe. Jesus spricht zu ihm: Weide meine Schafe."]], "history": "Hirte war im Alten Testament ein Bild für Könige und Führer (2. Samuel 5,2). Hesekiel 34 klagt über Hirten, die sich selbst weiden, und verheißt, dass Gott selbst für seine Schafe sorgt. Vor den Augen der anderen hatte Petrus seine Treue beteuert (13,37); vor ihnen wird er auch neu beauftragt. Welche Vollmacht daraus für spätere Bischöfe folgt, wird in den Kirchen unterschiedlich beantwortet. 1. Petrus 5,2–4 gibt den Hirtenauftrag an Älteste weiter.", "greek": "Jesus fragt zweimal mit <span class=\"greek-term\" onclick=\"openGreek('agapao')\"><em>agapas<\/em><\/span>, beim dritten Mal mit <span class=\"greek-term\" onclick=\"openGreek('phileo')\"><em>phileis<\/em><\/span>; Petrus sagt immer <em>philō<\/em>. Manche sehen eine Abstufung, viele halten die Wörter hier für gleichbedeutend, denn Johannes wechselt oft ab: <em>boskō<\/em> und <span class=\"greek-term\" onclick=\"openGreek('poimaino')\"><em>poimainō<\/em><\/span>, Lämmer und Schafe. „Mehr als diese“ heißt wohl: mehr als die anderen Jünger mich lieben. NA28 liest „Sohn des Johannes“, die Elberfelder folgt Zeugen mit „Jonas“. <em>Ginōskeis<\/em>: „du erkennst“.", "fathers": "<span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> sieht im dreifachen Bekenntnis die Antwort auf die dreifache Verleugnung: Die Zunge soll der Liebe nicht weniger dienen als der Furcht. Wer Christi Schafe weidet, darf sie nicht als eigene behandeln (Traktat 123,5). <span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> merkt an, dass Jesus den Fall nicht vorwirft. Als Beweis der Liebe verlangt er nichts für sich, sondern die Sorge für die Brüder (Homilie 88)."}, {"verses": "18–20", "text": [[18, "Wahrlich, wahrlich, ich sage dir: Als du jünger warst, gürtetest du dich selbst und wandeltest, wohin du wolltest; wenn du aber alt geworden bist, wirst du deine Hände ausstrecken, und ein anderer wird dich gürten und hinbringen, wohin du nicht willst."], [19, "Dies aber sagte er, andeutend, mit welchem Tode er Gott verherrlichen sollte. Und als er dies gesagt hatte, spricht er zu ihm: <span class=\"greek-term\" onclick=\"openGreek('akoloutheo')\">Folge<\/span> mir nach."], [20, "Petrus wandte sich um und sieht den Jünger nachfolgen, welchen Jesus liebte, der sich auch bei dem Abendessen an seine Brust gelehnt und gesagt hatte: Herr, wer ist es, der dich überliefert?"]], "history": "Beim Weg über Land band man das lange Gewand mit einem Gürtel hoch. Ein alter Mensch lässt sich dabei helfen; dieses Alltagsbild wird zur Ankündigung eines gewaltsamen Todes. „Hände ausstrecken“ wurde früh auf die Kreuzigung bezogen. Der erste Clemensbrief 5 erwähnt um 96 das Leiden des Petrus. Tertullian sagt, er sei in Rom unter Nero wie sein Herr gestorben. Als das Kapitel geschrieben wurde, war sein Tod vermutlich schon bekannt.", "greek": "<em>Neōteros<\/em> heißt „jünger“. <em>Zōnnymi<\/em>, „gürten“, steht zweimal: erst sich selbst, dann durch einen anderen. <em>Poiō thanatō<\/em>, „mit welchem Tod“, entspricht genau 12,33 und 18,32, wo es um Jesu eigenen Tod geht. Auch das Sterben des Petrus soll Gott „verherrlichen“. <span class=\"greek-term\" onclick=\"openGreek('akoloutheo')\"><em>Akolouthei moi<\/em><\/span>, „folge mir nach“, steht im Präsens und meint: immer weiter. Vers 20 erinnert mit <em>anepesen<\/em> an das Mahl in 13,25.", "fathers": "<span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> betont, dass auch Petrus nicht gern stirbt. Niemand liebt den Tod an sich; ertragen wird er aus Liebe zu Christus. Darin liegt kein Mangel, denn auch der Herr sprach im Garten von seinem Willen (Traktat 123,5). <span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> hört in der Ankündigung ein Geschenk: Petrus hatte einst versprochen, sein Leben zu geben, und darf es nun wirklich tun (Homilie 88)."}]}, {"title": "Der andere Jünger und das Buch", "intro": "Petrus fragt nach dem Weg des anderen. Jesus verweist ihn auf seinen eigenen.", "range": "Joh 21,21–25", "blocks": [{"verses": "21–25", "text": [[21, "Als nun Petrus diesen sah, spricht er zu Jesu: Herr, was soll aber dieser?"], [22, "Jesus spricht zu ihm: Wenn ich will, daß er <span class=\"greek-term\" onclick=\"openGreek('meno')\">bleibe<\/span>, bis ich komme, was geht es dich an? <span class=\"greek-term\" onclick=\"openGreek('akoloutheo')\">Folge<\/span> du mir nach."], [23, "Es ging nun dieses Wort unter die Brüder aus: Jener Jünger stirbt nicht. Und Jesus sprach nicht zu ihm, daß er nicht sterbe, sondern: Wenn ich will, daß er bleibe, bis ich komme, was geht es dich an?"], [24, "Dieser ist der Jünger, der von diesen Dingen zeugt und der dieses geschrieben hat; und wir wissen, daß sein Zeugnis wahr ist."], [25, "Es sind aber auch viele andere Dinge, die Jesus getan hat, und wenn diese alle einzeln niedergeschrieben würden, so würde, dünkt mich, selbst die Welt die geschriebenen Bücher nicht fassen."]], "history": "Unter den ersten Christen lief offenbar das Gerücht um, der geliebte Jünger werde bis zur Wiederkunft leben. Der Text stellt es richtig, vielleicht weil dieser Jünger inzwischen gestorben war. Irenäus schreibt um 180, Johannes habe bis in die Zeit Trajans in Ephesus gelebt (Gegen die Häresien 3,3,4). „Wir wissen“ in Vers 24 klingt nach einem Kreis, der das Zeugnis bestätigt. Übertreibungen wie in Vers 25 waren in antiken Büchern als Stilmittel üblich.", "greek": "<em>Ti pros se?<\/em>, „Was geht es dich an?“, ist knapp und deutlich. <span class=\"greek-term\" onclick=\"openGreek('meno')\"><em>Menein<\/em><\/span>, „bleiben“, meint hier: am Leben bleiben. <em>Ean thelō<\/em> ist eine Bedingung, keine Vorhersage; genau das hält Vers 23 fest. <em>Sy moi <span class=\"greek-term\" onclick=\"openGreek('akoloutheo')\">akolouthei<\/span><\/em>: „Du“ ist betont. <em>Ho grapsas<\/em>, „der geschrieben hat“, kann auch „der schreiben ließ“ bedeuten. In Vers 25 spricht plötzlich ein Einzelner: <em>oimai<\/em>, „ich meine, mich dünkt“.", "fathers": "<span class=\"father-link\" onclick=\"openFather('u')\">Augustinus<\/span> sieht in den beiden Jüngern zwei Weisen des Lebens: Petrus steht für das tätige Leben im Glauben, das leidet und kämpft, Johannes für das Leben im Schauen, das bleibt. Beide gehören der einen Kirche (Traktat 124,5). <span class=\"father-link\" onclick=\"openFather('c')\">Chrysostomus<\/span> hört in der Antwort Jesu eine Grenze für unsere Neugier: Petrus soll seinen Auftrag erfüllen, statt über den Weg des Freundes zu rätseln (Homilie 88)."}]}], "fathers": {"u": {"name": "Augustinus von Hippo", "dates": "354–430", "role": "Bischof und Kirchenlehrer", "classificationNote": "Von den Reformatoren besonders hoch geschätzt.", "bio": "Seine 124 Traktate zum Johannesevangelium sind Predigten, die das ganze Evangelium Abschnitt für Abschnitt auslegen."}, "c": {"name": "Johannes Chrysostomus", "dates": "ca. 349–407", "role": "Prediger in Antiochia, Bischof von Konstantinopel", "classificationNote": "Von den Reformatoren, besonders Calvin, als Ausleger geschätzt.", "bio": "Seine 88 Homilien zum Johannesevangelium gehen nah am Wortsinn durch den Text und enden meist mit einer Mahnung für den Alltag."}}}/*END*/;
+        const FATHERS = D.fathers;
+        const greekLexicon = D.lex;
+        const churchFathers = {};
+        Object.keys(D.focus).forEach(k => churchFathers[k] = Object.assign({focus: D.focus[k]}, FATHERS[k]));
+
+        function renderFrame() {
+            const pad = n => 'johannes-' + String(n).padStart(2,'0') + '.html';
+            const side = 'px-4 py-2 rounded-lg bg-parchment-200 text-parchment-900 font-sans text-xs font-medium border border-parchment-300 shadow-sm';
+            const btn = (n, label) => (n < 1 || n > 21)
+                ? `<span class="${side} opacity-40">${label}</span>`
+                : `<a href="${pad(n)}" class="${side} hover:bg-parchment-300 transition">${label}</a>`;
+            const nav = btn(D.n-1, D.n > 1 ? '‹ Kapitel ' + (D.n-1) : '‹ Anfang')
+                + `<a href="index.html" class="px-5 py-2 rounded-lg bg-burgundy-800 text-parchment-50 font-sans text-xs font-semibold tracking-wider uppercase border border-gold-600/40">Kapitel ${D.n}</a>`
+                + btn(D.n+1, D.n < 21 ? 'Kapitel ' + (D.n+1) + ' ›' : 'Ende ›');
+            document.querySelectorAll('.chapnav').forEach(e => { e.innerHTML = nav; });
+            const set = (id, v) => document.getElementById(id).innerHTML = v;
+            set('h-title', 'Johannes Kapitel ' + D.n); set('h-label', D.label); set('h-sub', D.title);
+            set('h-intro', D.intro); set('h-motto', D.motto);
+        }
+
+        // ==========================================
+        // ZUSTAND & STEUERUNG
+        // ==========================================
+        let activeFilters = { greek: true, history: true, fathers: true };
+        const CHAPTER = D.n;
+        const NOTES_KEY = 'joh' + CHAPTER + '_notes';
+        let userNotes = {};
+        try { userNotes = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}'); } catch (e) {}
+
+        function renderStudy() {
+            const container = document.getElementById('study-container');
+            container.innerHTML = '';
+
+            D.sections.forEach(section => {
+                const sectionEl = document.createElement('section');
+                sectionEl.id = 's' + D.sections.indexOf(section);
+                sectionEl.className = 'folio-page rounded-2xl border border-parchment-300 overflow-hidden scroll-mt-16';
+
+                let html = `
+                    <div class="bg-parchment-100/90 px-5 sm:px-8 py-5 border-b border-parchment-300">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-burgundy-900">
+                                ${section.title}
+                            </h3>
+                            <span class="font-sans text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded bg-parchment-200 text-parchment-900 border border-parchment-300">
+                                ${section.range}
+                            </span>
+                        </div>
+                        <p class="font-serif italic text-stone-700 text-base mt-1.5">
+                            ${section.intro}
+                        </p>
+                    </div>
+                    <div class="divide-y divide-parchment-200">
+                `;
+
+                section.blocks.forEach((block, idx) => {
+                    const blockKey = `s${D.sections.indexOf(section)}-${idx}`;
+                    const savedNote = userNotes[blockKey] || '';
+
+                    let commentaryParts = [];
+                    if (activeFilters.history && block.history) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-amber-700/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-amber-800 block mb-0.5">Historischer Kontext</span>
+                                <div class="text-stone-800">${block.history}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.greek && block.greek) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-sky-800/60">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-sky-900 block mb-0.5">Griechischer Urtext & Wortbedeutung</span>
+                                <div class="text-stone-800">${block.greek}</div>
+                            </div>
+                        `);
+                    }
+                    if (activeFilters.fathers && block.fathers) {
+                        commentaryParts.push(`
+                            <div class="relative pl-3 border-l-2 border-burgundy-800/70">
+                                <span class="not-italic font-sans text-[10px] font-semibold uppercase tracking-wider text-burgundy-800 block mb-0.5">Kirchenväter & Alte Ausleger</span>
+                                <div class="text-stone-800">${block.fathers}</div>
+                            </div>
+                        `);
+                    }
+
+                    const commentaryHtml = commentaryParts.length > 0
+                        ? `<div class="space-y-3.5 font-serif italic text-[15.5px] sm:text-base leading-relaxed">${commentaryParts.join('')}</div>`
+                        : `<div class="font-sans text-xs text-stone-400 italic">Alle Kommentar-Ebenen sind ausgeblendet.</div>`;
+
+                    html += `
+                        <div class="p-5 sm:p-8 bg-parchment-50 max-w-4xl mx-auto">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-sans text-[11px] font-semibold uppercase tracking-wider text-gold-700">
+                                    Johannes ${CHAPTER},${block.verses}
+                                </span>
+                                <button onclick="toggleNoteBox('${blockKey}')" class="text-xs font-sans text-stone-400 hover:text-burgundy-800 flex items-center gap-1 transition no-print">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                    ${savedNote ? 'Notiz bearbeiten' : 'Notiz'}
+                                </button>
+                            </div>
+                            <p class="font-serif text-xl sm:text-[21px] leading-[1.8] text-parchment-900 mb-5">
+                                ${block.text.map(v => `<span class="verse-num">${v[0]}</span>${v[1]}`).join(' ')}
+                            </p>
+                            <div class="bg-parchment-100/80 rounded-xl p-4 sm:p-5 border border-parchment-300/80">
+                                ${commentaryHtml}
+                            </div>
+                            ${renderNoteArea(blockKey, savedNote)}
+                        </div>
+                    `;
+                });
+
+                html += `</div>`;
+                sectionEl.innerHTML = html;
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function renderNoteArea(blockKey, savedNote) {
+            const isHidden = savedNote ? '' : 'hidden';
+            return `
+                <div id="note-box-${blockKey}" class="${isHidden} mt-4 pt-3 border-t border-parchment-200 no-print">
+                    <label class="block font-sans text-[11px] font-medium text-stone-500 mb-1">Eigene Studiennotiz:</label>
+                    <textarea 
+                        onchange="saveNote('${blockKey}', this.value)"
+                        onkeyup="saveNote('${blockKey}', this.value)"
+                        rows="2" 
+                        placeholder="Deine Gedanken..."
+                        class="w-full rounded-lg bg-white border border-parchment-300 p-2 text-xs font-sans text-parchment-900 focus:outline-none focus:border-gold-600"
+                    >${savedNote.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea>
+                </div>
+            `;
+        }
+
+        function toggleNoteBox(blockKey) {
+            const box = document.getElementById(`note-box-${blockKey}`);
+            if (box) {
+                box.classList.toggle('hidden');
+                if (!box.classList.contains('hidden')) box.querySelector('textarea').focus();
+            }
+        }
+
+        function saveNote(blockKey, text) {
+            if (text.trim() === '') delete userNotes[blockKey];
+            else userNotes[blockKey] = text;
+            try { localStorage.setItem(NOTES_KEY, JSON.stringify(userNotes)); } catch (e) {}
+        }
+
+        function toggleFilter(type) {
+            activeFilters[type] = !activeFilters[type];
+            const btn = document.getElementById(`filter-${type}`);
+            if (activeFilters[type]) btn.classList.remove('opacity-45', 'line-through');
+            else btn.classList.add('opacity-45', 'line-through');
+            renderStudy();
+        }
+
+        function openGreek(key) {
+            const item = greekLexicon[key];
+            if (!item) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Griechisches Original';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-sky-900/10 text-sky-900 border border-sky-800/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <div lang="grc" class="text-3xl font-serif font-bold text-greek-800">${item.gr}</div>
+                    <div class="text-sm font-sans text-stone-500 mt-0.5">Umschrift: <span class="italic font-medium text-stone-700">${item.tr}</span> · Wörtlich: <span class="font-medium text-stone-700">${item.lit}</span></div>
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Bedeutung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${item.mean}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-burgundy-800 mb-1">Theologische Tiefe</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${item.theo}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        
+        function openFather(key) {
+            const father = churchFathers[key];
+            if (!father) return;
+            const badge = document.getElementById('modal-badge');
+            badge.textContent = 'Kirchenväter';
+            badge.className = 'text-xs font-sans uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded bg-red-900/10 text-burgundy-900 border border-red-900/30';
+            document.getElementById('modal-body').innerHTML = `
+                <div class="border-b border-parchment-200 pb-3">
+                    <h3 class="text-2xl font-display font-bold text-burgundy-900">${father.name}</h3>
+                    <div class="text-xs font-sans text-stone-600 mt-0.5">${father.dates} · ${father.role}</div>
+                    ${father.classificationNote ? `<p class="text-xs font-sans text-burgundy-800 mt-1.5 font-medium">${father.classificationNote}</p>` : ''}
+                </div>
+                <div>
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Biografie & Einordnung</h4>
+                    <p class="text-base leading-relaxed text-stone-800">${father.bio}</p>
+                </div>
+                <div class="bg-parchment-100 p-3.5 rounded-xl border border-parchment-300">
+                    <h4 class="font-sans text-xs font-semibold uppercase tracking-wider text-gold-700 mb-1">Schwerpunkt in Joh ${CHAPTER}</h4>
+                    <p class="text-sm italic leading-relaxed text-stone-800">${father.focus}</p>
+                </div>
+            `;
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'detail-modal') closeModal();
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        document.addEventListener('DOMContentLoaded', () => { renderFrame(); renderStudy(); });
+    </script>
+</body>
+</html>
